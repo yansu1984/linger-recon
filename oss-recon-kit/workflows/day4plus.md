@@ -25,3 +25,7 @@ H-Sched 等主题；若目标项目没有对应模块，直接删除并换成它
 
 竞品对比：选择与目标项目真实可比的两到三条赛道，写入 research/09_competitive.md；
 每个外部数字注明出处、版本和是否独立复核。
+
+收尾复盘（每轮研究结束必做）：按 templates/retro.md 写 research/11_retro.md
+（编号按项目现有序列顺延），统计 EVIDENCE_LOG 状态分布、复盘被推翻的判断与
+扇出必要性；把"下轮改进"中涉及规则/playbook/kit 本体的项落实为具体修改。

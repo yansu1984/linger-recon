@@ -48,6 +48,7 @@ included; local dummy API keys refer to a loopback model server.
 
 ## License
 
-No license is declared yet. The research text and kit are shared for reading;
-third-party benchmark data and source excerpts remain subject to their original
-terms.
+`oss-recon-kit/` is MIT licensed (see `oss-recon-kit/LICENSE`, version in
+`oss-recon-kit/VERSION`). The research text is shared for reading without a
+license declaration; third-party benchmark data and source excerpts remain
+subject to their original terms.

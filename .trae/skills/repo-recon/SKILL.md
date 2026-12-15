@@ -5,6 +5,8 @@ description: Day1 侦察：读 README/docs/构建/CI/测试，生成 SYSTEM_MAP.
 
 # repo-recon
 
+任务类型明确的研究先走 skill `recon-router` 路由到对应 playbook；本 skill 是 Day1 基础包。
+
 ## 步骤
 
 1. 记录 `git rev-parse HEAD`、语言/行数分布（`bash scripts/loc_summary.sh`）到 research/00_meta.md。

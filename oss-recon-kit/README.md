@@ -5,12 +5,13 @@
 ## 目录
 
 - `.trae/rules/project_rules.md` 全局规则（证据纪律）
-- `.trae/skills/*/SKILL.md` 8 个 Skill
+- `.trae/skills/*/SKILL.md` 9 个 Skill（`recon-router` 为高阶入口，按任务类型路由）
 - `.trae/agents/*.md` Subagent 角色提示词（Trae 自定义智能体可粘贴；Cline 可作 subagent 任务）
 - `.clinerules/recon.md` Cline 版规则
 - `workflows/` Day1 / Day2-3 / Day4+ 三个工作流（可直接粘贴为 prompt）
+- `workflows/playbooks/` 5 个任务型 playbook（安全、可靠性、性能、契约、采用）
 - `scripts/` 自动化脚本（hotspot、依赖图、入口扫描、证据校验）
-- `templates/` evidence log、trace card、假设、report 模板
+- `templates/` evidence log、trace card、假设、report、retro 复盘模板
 - `mcp/mcp.json.example` Codebase Memory MCP 配置示例
 - `research/` 研究产物目录骨架
 
@@ -27,7 +28,7 @@
 可以把 `research/` 与 kit 放在独立工作区，被研究仓库保持只读：
 
 ```text
-linger-recon/
+my-recon-workspace/
   research/00_meta.md       # source_repo: /path/to/target
   scripts/                  # kit 脚本副本
   oss-recon-kit/            # 原始分发包（可选）
@@ -44,10 +45,17 @@ linger-recon/
 
 ## 使用顺序
 
+入口：`skills/recon-router`（任务类型不明或需按问题分派时）
 Day1 → `skills/repo-recon` → `hotspot-scan` → `trace-card`
 Day2-3 → `dep-graph` → `code-graph-query`（需 MCP）
 Day4+ → `hypothesis-bench` → `sensing-report`
+任务型深挖 → `workflows/playbooks/` 对应主题
 全程：`evidence-log`（规则强制）
+收尾：按 `templates/retro.md` 写复盘（见 workflows/day4plus.md）
+
+## 版本与许可
+
+见 `VERSION` 与 `LICENSE`（MIT）。研究产物（research/）不属于 kit，不受其许可约束。
 
 ## 注意
 
