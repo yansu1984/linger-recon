@@ -72,5 +72,17 @@ commit: 045725d4199947d61261d3175979dc0edd869087
 - source_commit: cf9ee3d123c5f563a8229a0ccd47da0923ddd14e（迁移时 HEAD；各证据条目优先使用自己的 @commit）
 - 迁移时源仓库 HEAD：`cf9ee3d123c5f563a8229a0ccd47da0923ddd14e`（分支 `upstream-1207`）。
 - 迁移内容：`research/`（136 个文件，含被 .gitignore 忽略的生成物）、`oss-recon-kit/`（33 个文件）、根级安装副本（`scripts/` 中 6 个 kit 脚本、`workflows/`、`templates/`、`mcp/`）、`oss-recon-kit.zip`、`.dependency-cruiser.cjs`、`fix-postgres.sh`、`.workbuddy/` 研究记忆。
-- 源仓库的历史提交（含上述文件）仍可在 linger 仓 `.git` 内按 SHA 读取；本目录的证据行号以各条目记录的 `@commit7` 为准，需要复核时用 `git -C <linger 路径> show <commit>:<path>`。
+- ~~源仓库的历史提交（含上述文件）仍可在 linger 仓 `.git` 内按 SHA 读取~~（2026-12-16 更新：含敏感内容的旧线提交已清理，见下方"敏感历史清理"）。本目录的证据行号以各条目记录的 `@commit7` 为准，需要复核时用 `git -C <linger 路径> show <commit>:<path>`；现存锚点为 `@045725d4`（旧线，本地保留）与 `@5d3a4d33`（新线）。
 - 迁移原因：linger 仓 English-only 门禁对所有改动文件检查 CJK；研究文档与 kit 均为中文，且属于个人尽调产物，不随产品分支提交。
+
+## 敏感历史清理（2026-12-16）
+
+- 背景：产品仓公开 fork（yansu1984/linger）的旧 main 经已关闭 PR 引入过研究产物提交，含雇主/上报链、内网代理地址与个人邮箱（作者元数据）；另有 3 个不可达提交（含迁移时源仓 HEAD cf9ee3d1）曾被 GitHub 按 SHA 缓存。
+- 处置：
+  - fork/main 重置到干净上游线 `5d3a4d33`（force-push），研究 overlay 全部移出分支历史（本仓为唯一公开载体）；
+  - fork/upstream-1207 head 改写为 noreply 身份（d59a208e → 6a5bb7c4，树逐字节一致），上游 PR #1670 head 随之更新；
+  - 源仓本地 `reflog expire --expire-unreachable=now --all` + `gc --prune=now`：含敏感内容的旧提交（f0493d4c、cf9ee3d1、791b4046 及 PR head 0d5f6431）已从本地对象库移除；旧线 `045725d4` 及新线 `5d3a4d33` 因被分支引用而保留，证据锚点不受影响；
+  - E-073 的两处源码引用已从 `@cf9ee3d1` 改锚到 `@5d3a4d33`（行号逐一核对）；
+  - 源仓 `user.email` 已改为 GitHub noreply，防止后续提交再暴露个人邮箱。
+- 遗留：GitHub 缓存与已关闭 PR 的 pull ref 无法由 force-push 移除，已提交 GitHub Support 工单请求清除；生效前相关 SHA 页面可能仍返回 200。
+- 暴露处置：雇主称谓、内网代理地址、个人邮箱视为已暴露（换邮箱凭据、留意账号安全）；未发现明文密钥，无需凭据轮换。
