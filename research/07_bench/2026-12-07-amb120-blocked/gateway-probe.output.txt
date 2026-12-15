@@ -1,0 +1,12 @@
+# probe at 2026-12-08T01:59:29+08:00
+## sglang process on :30000 (see ps output at end of file)
+## /v1/models (only the loaded model is listed)
+{"object":"list","data":[{"id":"qwen3.8-27b","object":"model","created":1796666369,"owned_by":"sglang","root":"qwen3.8-27b","parent":null,"max_model_len":262144}]}
+## chat request with model=qwen3.8-27b (max_tokens=10)
+{"id":"c9f1909c928c499d885928b7a1434b7d","object":"chat.completion","created":1796666369,"model":"qwen3.8-27b","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"User says: \"Say OK\". Need comply simply","tool_calls":null},"logprobs":null,"finish_reason":"length",
+## chat request with model=openai/gpt-5.6-luna (max_tokens=10)
+{"id":"9e034e250be14e3792bf8ff7cbf5e329","object":"chat.completion","created":1796666369,"model":"openai/gpt-5.6-luna","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"Thinking Process:\n\n1.  **Analyze","tool_calls":null},"logprobs":null,"finish_reason":"length"
+## chat request with model=totally-fake-model-xyz (max_tokens=10)
+{"id":"7575610c750042ff9f416fa35757c11e","object":"chat.completion","created":1796666369,"model":"totally-fake-model-xyz","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"User says \"Say OK\". Need comply. Final","tool_calls":null},"logprobs":null,"finish_reason"
+    PID                  STARTED CMD
+  11155 Mon Dec  7 06:46:15 2026 python -m sglang.launch_server --model /home/yansu/models/Qwen3.8-27B-NVFP4 --served-model-name qwen3.8-27b --tp 1 --host 0.0.0.0 --port 30000 --reasoning-parser qwen3 --tool-call-parser qwen3_coder --max-running-requests 5 --cuda-graph-max-bs 8 --schedule-policy fcfs --schedule-conservativeness 0.7 --mem-fraction-static 0.75 --chunked-prefill-size 8192 --max-prefill-tokens 8192 --allow-auto-truncate

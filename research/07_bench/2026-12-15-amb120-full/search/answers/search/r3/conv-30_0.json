@@ -1,0 +1,421 @@
+{
+  "case_id": "conv-30:0",
+  "arm": "search",
+  "round": 3,
+  "type": "2",
+  "unanswerable": false,
+  "question": "When Jon has lost his job as a banker?",
+  "gold": "19 January, 2023",
+  "source": {
+    "commit": "cf9ee3d123c5f563a8229a0ccd47da0923ddd14e",
+    "dirty_sha256": null
+  },
+  "record": {
+    "answer": "\n\nJon lost his job as a banker on **January 19, 2023**. He told Gina about it the next day (January 20), saying \"Lost my job as a banker yesterday, so I'm gonna take a shot at starting my own business.\" The experience motivated him to open his own dance studio.",
+    "requested_model": "qwen3.8-27b",
+    "response_models": [
+      "qwen3.8-27b",
+      "qwen3.8-27b"
+    ],
+    "rounds": 2,
+    "tool_calls": [
+      {
+        "round": 1,
+        "name": "knowledge_search",
+        "input": {
+          "query": "Jon lost job banker",
+          "alternates": [
+            "Jon unemployed",
+            "Jon fired bank",
+            "Jon left banking",
+            "Jon career change"
+          ]
+        },
+        "output": {
+          "schemaVersion": 2,
+          "status": "partial",
+          "gaps": [
+            {
+              "code": "results_trimmed"
+            }
+          ],
+          "indexedAt": "2023-07-21T00:00:00.000Z",
+          "page": 1,
+          "nextPage": 2,
+          "facts": [
+            {
+              "text": "Jon lost his job as a banker on January 19, 2023 and decided to start his own dance studio | When: 2023-01-19 | Involving: Jon",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "dance studio",
+                "banker"
+              ],
+              "occurredStart": "2023-01-19",
+              "occurredEnd": "2023-01-19",
+              "mentionedAt": "2023-01-20T08:04:00.000Z",
+              "evidenceId": "raw_f22aa52ef060426e_3cc356be02e49219",
+              "sectionId": "chunk-3cc356be02e49219-0"
+            },
+            {
+              "text": "Jon lost his job (as a banker) which motivated him to start his dream business of opening his own dance studio | When: 2023-05-11 | Involving: Jon",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "dance studio"
+              ],
+              "mentionedAt": "2023-05-11T07:14:00.000Z",
+              "evidenceId": "raw_01d16e7b06ca850b_2b6ac3a287b4944d",
+              "sectionId": "chunk-2b6ac3a287b4944d-0"
+            },
+            {
+              "text": "Jon lost his job, which gave him the push to start his dance studio business. | Involving: Jon | Losing his job motivated him to pursue dance",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "dance studio"
+              ],
+              "mentionedAt": "2023-04-09T02:33:00.000Z",
+              "evidenceId": "raw_4659e981995f6e46_db50a16bca0f671e",
+              "sectionId": "chunk-db50a16bca0f671e-0"
+            },
+            {
+              "text": "Jon confirmed that losing his job (as a banker) was hard but he is now living his dreams with his dance business | Involving: Jon",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "banker",
+                "dance business"
+              ],
+              "mentionedAt": "2023-03-16T06:35:08.000Z",
+              "evidenceId": "raw_2f3217a0a7ef9c54_66d6aa1306ba2353",
+              "sectionId": "chunk-66d6aa1306ba2353-2475"
+            },
+            {
+              "text": "Jon previously worked as a banker (9-5) and left to pursue turning his dancing passion into a business | Involving: Jon",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "banker",
+                "dancing"
+              ],
+              "mentionedAt": "2023-02-08T01:32:05.000Z",
+              "evidenceId": "raw_da3249b9d5219bb9_643ac91e65cb7dc4",
+              "sectionId": "chunk-643ac91e65cb7dc4-2255"
+            },
+            {
+              "text": "Jon lost his job and is now investing his time in his dance studio business | When: Before June 21, 2023 | Involving: Jon",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "dance studio"
+              ],
+              "mentionedAt": "2023-06-21T06:15:00.000Z",
+              "evidenceId": "raw_a0bb779161432386_a736885c8a470e08",
+              "sectionId": "chunk-a736885c8a470e08-0"
+            },
+            {
+              "text": "Jon and Gina agreed to collaborate: Gina will help Jon with content creation and social media management (Instagram, TikTok) to market his dance studio to a younger audience | When: July 21, 2023 | Involving: Jon, Gina | Jon needs marketing help to raise awareness for his dance studio",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "Gina",
+                "dance studio",
+                "Instagram",
+                "TikTok",
+                "social media"
+              ],
+              "occurredStart": "2023-07-21",
+              "occurredEnd": "2023-07-21",
+              "mentionedAt": "2023-07-21T09:44:11.000Z",
+              "evidenceId": "raw_73ebefad1463aad7_f606cc92fe35c24b",
+              "sectionId": "chunk-f606cc92fe35c24b-4535"
+            },
+            {
+              "text": "Jon shut down his bank account to help his business grow. He found it difficult but stayed positive. | When: before April 3, 2023 | Involving: Jon | To help his business grow",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "bank account",
+                "business"
+              ],
+              "occurredStart": "2023-01-01",
+              "occurredEnd": "2023-04-03",
+              "mentionedAt": "2023-04-03T05:26:00.000Z",
+              "evidenceId": "raw_9aa6599a11416164_a00f65dcc22a5f18",
+              "sectionId": "chunk-a00f65dcc22a5f18-0"
+            },
+            {
+              "text": "Jon and Gina are friends who both share a passion for dance. Jon took dance lessons with friends when younger. | Involving: Jon, Gina",
+              "factType": "world",
+              "entities": [
+                "Jon",
+                "Gina",
+                "dance"
+              ],
+              "mentionedAt": "2023-04-09T02:33:00.000Z",
+              "evidenceId": "raw_4659e981995f6e46_db50a16bca0f671e",
+              "sectionId": "chunk-db50a16bca0f671e-0"
+            }
+          ],
+          "items": [
+            {
+              "citeAs": "S1",
+              "evidenceId": "raw_cd785fc07ee06ebe_699dece6d228f360",
+              "kind": "room",
+              "title": "2023-02-04 Jon & Gina",
+              "timeHint": "2023-02-04",
+              "content": "## 2023-02-04T10:43:00+08:00 · Jon\n\nMessage metadata: {\"message_id\":\"message_ea5d73cee00991f025ac1d07d376bb3e\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"}\n\nHey Gina! What's up? How's the store going? I gotta tell you about this thing with my biz.\n\n## 2023-02-04T10:43:01+08:00 · Gina\n\nMessage metadata: {\"message_id\":\"message_8068a3200e75f840e4c50d0c9c23f6b0\",\"author_actor_id\":\"human_bench_59b98e4868fef45f9fce9bdb\",\"author_kind\":\"human\"}\n\nHey Jon! The store's doing great! It's a wild ride. How's the biz?\n\n## 2023-02-04T10:43:02+08:00 · Jon\n\nMessage metadata: {\"message_id\":\"message_c04799769606f7f507becb9c62ce31e3\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"}\n\nHey Gina! I'm putting in a lot of work on my business even with the obstacles. I'm gonna make it happen!\n\n## 2023-02-04T10:43:03+08:00 · Gina\n\nMessage metadata: {\"message_id\":\"message_04a29a7244ef6bcdc72f6f9e7fd35034\",\"author_actor_id\":\"human_bench_59b98e4868fef45f9fce9bdb\",\"author_kind\":\"human\"}\n\nWow! You've got drive! Keep it up and you'll definitely make a splash.\n\n## 2023-02-04T10:43:04+08:00 · Jon\n\nMessage metadata: {\"message_id\":\"message_d1f0871c4e8e9da338a7e741b9…",
+              "sections": [
+                {
+                  "sectionId": "chunk-699dece6d228f360-0",
+                  "title": "2023-02-04T10:43:00+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-699dece6d228f360-2386",
+                  "title": "2023-02-04T10:43:08+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-699dece6d228f360-4801",
+                  "title": "2023-02-04T10:43:15+08:00 · Gina"
+                }
+              ],
+              "roomId": "room_8bab2cf90756ea0fbad375a481d7c27a54c0e0e4"
+            },
+            {
+              "citeAs": "S2",
+              "evidenceId": "raw_039be683122acc62_9c4ba582c57cf580",
+              "kind": "room",
+              "title": "2023-06-16 Jon & Gina",
+              "timeHint": "2023-06-16",
+              "content": "## 2023-06-16T21:38:08+08:00 · Jon\n\nMessage metadata: {\"message_id\":\"message_8cc7e91409b68127ba0c9c0321f7b83a\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"}\n\nWow, Gina! You did great taking that leap. Congrats! Got any advice for someone just starting out?\n\n## 2023-06-16T21:38:09+08:00 · Gina\n\nMessage metadata: {\"message_id\":\"message_f2b4e2f252b2bb94f9edbdb693a6a458\",\"author_actor_id\":\"human_bench_59b98e4868fef45f9fce9bdb\",\"author_kind\":\"human\"}\n\nThanks, Jon! It was a huge jump, but totally worth it. My advice: stay passionate, focused and resilient. Challenges will come, but believe in yourself and keep going. And stay open to learning and improving.\n\n## 2023-06-16T21:38:10+08:00 · Jon\n\nMessage metadata: {\"message_id\":\"message_e9e2e1bb731aa121abc90341ba44fbed\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"}\n\nAppreciate your advice. Gotta stay resilient and focused, that's key!\n\n## 2023-06-16T21:38:11+08:00 · Gina\n\nMessage metadata: {\"message_id\":\"message_c518d9c774b3f7181a2228ad156cd5ee\",\"author_actor_id\":\"human_bench_59b98e4868fef45f9fce9bdb\",\"author_kind\":\"human\"}\n\nYep Jon, staying resilient and focused is key for any entrep…",
+              "sections": [
+                {
+                  "sectionId": "chunk-9c4ba582c57cf580-0",
+                  "title": "2023-06-16T21:38:00+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-9c4ba582c57cf580-2546",
+                  "title": "2023-06-16T21:38:08+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-9c4ba582c57cf580-5024",
+                  "title": "2023-06-16T21:38:15+08:00 · Gina"
+                }
+              ],
+              "roomId": "room_41a2a539b68b7f4e87a47f0bf982591ed94d13ac"
+            },
+            {
+              "citeAs": "S3",
+              "evidenceId": "raw_9aa6599a11416164_a00f65dcc22a5f18",
+              "kind": "room",
+              "title": "2023-04-03 Jon & Gina",
+              "timeHint": "2023-04-03",
+              "content": "## 2023-04-03T13:26:00+08:00 · Jon\n\nMessage metadata: {\"message_id\":\"message_32e521a01fa821eb09291d96cbdabd24\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"}\n\nHey Gina, I had to shut down my bank account. It was tough, but I needed to do it for my biz.\n\n## 2023-04-03T13:26:01+08:00 · Gina\n\nMessage metadata: {\"message_id\":\"message_e34286b68a6d40fce06f54c3f091df59\",\"author_actor_id\":\"human_bench_59b98e4868fef45f9fce9bdb\",\"author_kind\":\"human\"}\n\nOh no, Jon! Sorry to hear that. Tough decision for you? How're you handling the changes?\n\n## 2023-04-03T13:26:02+08:00 · Jon\n\nMessage metadata: {\"message_id\":\"message_24a968212c8fa6a5b3a3e3df9bcd67d3\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"}\n\nIt was a tough call, but I thought it'd help my biz grow. Handling changes has been hard, but I'm staying positive and looking ahead. Anything new for you?\n\n## 2023-04-03T13:26:03+08:00 · Gina\n\nMessage metadata: {\"message_id\":\"message_a62859c58966440595d2aee07d39493b\",\"author_actor_id\":\"human_bench_59b98e4868fef45f9fce9bdb\",\"author_kind\":\"human\"}\n\nOof, that's tough, Jon. I got some new offers and promotions going on my online store to try and br…",
+              "sections": [
+                {
+                  "sectionId": "chunk-a00f65dcc22a5f18-0",
+                  "title": "2023-04-03T13:26:00+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-a00f65dcc22a5f18-2299",
+                  "title": "2023-04-03T13:26:07+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-a00f65dcc22a5f18-4813",
+                  "title": "2023-04-03T13:26:13+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-a00f65dcc22a5f18-7001",
+                  "title": "2023-04-03T13:26:19+08:00 · Gina"
+                }
+              ],
+              "roomId": "room_d1167be4bdbdd4259faf83ddffbd5d1fad3c6297"
+            },
+            {
+              "citeAs": "S4",
+              "evidenceId": "raw_a3a478cd59a00e62_eaa416460ee666b8",
+              "kind": "room",
+              "title": "2023-05-27 Gina & Jon",
+              "timeHint": "2023-05-27",
+              "snippet": "… ## 2023-05-27T19:18:08+08:00 · Gina … Woah, Jon, that whiteboard's got a bunch of good ideas! How you gonna keep track and stay on schedule with those dates? ## 2023-05-27T19:18:09+08:00 · Jon Me…",
+              "sections": [
+                {
+                  "sectionId": "chunk-eaa416460ee666b8-0",
+                  "title": "2023-05-27T19:18:00+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-eaa416460ee666b8-2430",
+                  "title": "2023-05-27T19:18:07+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-eaa416460ee666b8-4815",
+                  "title": "2023-05-27T19:18:15+08:00 · Jon"
+                }
+              ],
+              "roomId": "room_bbcf369fcdee1322c4c9e3f53bd211d86bde1040"
+            },
+            {
+              "citeAs": "S5",
+              "evidenceId": "raw_01d16e7b06ca850b_2b6ac3a287b4944d",
+              "kind": "room",
+              "title": "2023-05-11 Jon & Gina",
+              "timeHint": "2023-05-11",
+              "snippet": "## 2023-05-11T15:14:00+08:00 · Jon Message metadata: {\"message_id\":\"message_3470ab6ece1b4a88bc1a47d6c8e87514\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"} Hi! Since we …",
+              "sections": [
+                {
+                  "sectionId": "chunk-2b6ac3a287b4944d-0",
+                  "title": "2023-05-11T15:14:00+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-2b6ac3a287b4944d-2319",
+                  "title": "2023-05-11T15:14:07+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-2b6ac3a287b4944d-4862",
+                  "title": "2023-05-11T15:14:15+08:00 · Gina"
+                }
+              ],
+              "roomId": "room_c97cb89d26fb3322a398aea9b95b1e1c80d80b53"
+            },
+            {
+              "citeAs": "S6",
+              "evidenceId": "raw_73ebefad1463aad7_f606cc92fe35c24b",
+              "kind": "room",
+              "title": "2023-07-21 Gina & Jon",
+              "timeHint": "2023-07-21",
+              "snippet": "## 2023-07-21T17:44:05+08:00 · Jon Message metadata: {\"message_id\":\"message_e457dffd24d004f7322820c93a5db488\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"} Awesome advic…",
+              "sections": [
+                {
+                  "sectionId": "chunk-f606cc92fe35c24b-0",
+                  "title": "2023-07-21T17:44:00+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-f606cc92fe35c24b-2156",
+                  "title": "2023-07-21T17:44:05+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-f606cc92fe35c24b-4535",
+                  "title": "2023-07-21T17:44:11+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-f606cc92fe35c24b-7074",
+                  "title": "2023-07-21T17:44:19+08:00 · Jon"
+                }
+              ],
+              "roomId": "room_e958e158a317e9a90801b0f281d9f6f46240441e"
+            },
+            {
+              "citeAs": "S7",
+              "evidenceId": "raw_2f3217a0a7ef9c54_66d6aa1306ba2353",
+              "kind": "room",
+              "title": "2023-03-16 Jon & Gina",
+              "timeHint": "2023-03-16",
+              "snippet": "… ## 2023-03-16T14:35:03+08:00 · Gina … Thanks, Jon! Appreciate your offer. Since I lost my job at Door Dash, things have been tough. But here's some good news - I've got something to share! ## 2023…",
+              "sections": [
+                {
+                  "sectionId": "chunk-66d6aa1306ba2353-0",
+                  "title": "2023-03-16T14:35:00+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-66d6aa1306ba2353-2475",
+                  "title": "2023-03-16T14:35:08+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-66d6aa1306ba2353-4803",
+                  "title": "2023-03-16T14:35:15+08:00 · Gina"
+                }
+              ],
+              "roomId": "room_5c214b071eb5607f80d2ad374e1991a8e84a70f8"
+            },
+            {
+              "citeAs": "S8",
+              "evidenceId": "raw_c15b437c56130d74_07765156e734983e",
+              "kind": "room",
+              "title": "2023-07-09 Gina & Jon",
+              "timeHint": "2023-07-09",
+              "snippet": "## 2023-07-09T13:25:07+08:00 · Jon Message metadata: {\"message_id\":\"message_d969a0107f63d20c6d636a65afe37525\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"} Thanks, Gina …",
+              "sections": [
+                {
+                  "sectionId": "chunk-07765156e734983e-0",
+                  "title": "2023-07-09T13:25:00+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-07765156e734983e-2564",
+                  "title": "2023-07-09T13:25:07+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-07765156e734983e-4993",
+                  "title": "2023-07-09T13:25:15+08:00 · Jon"
+                }
+              ],
+              "roomId": "room_ca37f9fa2711724cc404b8ccf570659d0c78567b"
+            },
+            {
+              "citeAs": "S9",
+              "evidenceId": "raw_31c2eb4a01284377_6379893bb448f13b",
+              "kind": "room",
+              "title": "2023-06-19 Jon & Gina",
+              "timeHint": "2023-06-19",
+              "snippet": "## 2023-06-19T10:04:00+08:00 · Jon Message metadata: {\"message_id\":\"message_3a83b9f2e5ce7f03f56afc0c8dbec98d\",\"author_actor_id\":\"actor_8c346aea841f0d25c6c09861\",\"author_kind\":\"human\"} Hey Gina, hop…",
+              "sections": [
+                {
+                  "sectionId": "chunk-6379893bb448f13b-0",
+                  "title": "2023-06-19T10:04:00+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-6379893bb448f13b-2500",
+                  "title": "2023-06-19T10:04:08+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-6379893bb448f13b-4916",
+                  "title": "2023-06-19T10:04:16+08:00 · Jon"
+                }
+              ],
+              "roomId": "room_6f4b151cc94beda874ebe246aa7717d92bc2e14b"
+            },
+            {
+              "citeAs": "S10",
+              "evidenceId": "raw_f22aa52ef060426e_3cc356be02e49219",
+              "kind": "room",
+              "title": "2023-01-20 Gina & Jon",
+              "timeHint": "2023-01-20",
+              "snippet": "… ## 2023-01-20T16:04:01+08:00 · Jon … Hey Gina! Good to see you too. Lost my job as a banker yesterday, so I'm gonna take a shot at starting my own business. ## 2023-01-20T16:04:02+08:00 · Gina Me…",
+              "sections": [
+                {
+                  "sectionId": "chunk-3cc356be02e49219-0",
+                  "title": "2023-01-20T16:04:00+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-3cc356be02e49219-2401",
+                  "title": "2023-01-20T16:04:08+08:00 · Gina"
+                },
+                {
+                  "sectionId": "chunk-3cc356be02e49219-5106",
+                  "title": "2023-01-20T16:04:17+08:00 · Jon"
+                },
+                {
+                  "sectionId": "chunk-3cc356be02e49219-7463",
+                  "title": "2023-01-20T16:04:24+08:00 · Gina"
+                }
+              ],
+              "roomId": "room_0daaa2b4b6239e0c8281e682fb953f7f744f7990"
+            }
+          ],
+          "summaries": []
+        },
+        "seconds": 0.01448715400043875
+      }
+    ],
+    "usage": {
+      "prompt": 13666,
+      "completion": 300
+    },
+    "seconds": 23.213273661999963
+  },
+  "judgment": {
+    "correct": true,
+    "reason": "The generated answer states January 19, 2023, which matches the gold answer of 19 January, 2023.",
+    "judge_model": "qwen3.8-27b"
+  }
+}

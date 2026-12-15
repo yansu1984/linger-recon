@@ -1,0 +1,84 @@
+{
+  "plan": "locomo-amb120-sub12",
+  "cases": 12,
+  "source": {
+    "commit": "5d3a4d3367e1363b997ce838d80f6e2167d7e1e9",
+    "dirty_sha256": "bbf89295c7ab29ea1a50868bcb8026f99b2c958f5cae8512275c2405293fd727"
+  },
+  "state": {
+    "prepared_by": {
+      "commit": "5d3a4d3367e1363b997ce838d80f6e2167d7e1e9",
+      "dirty_sha256": "bbf89295c7ab29ea1a50868bcb8026f99b2c958f5cae8512275c2405293fd727"
+    },
+    "stages": ["room_raw", "raw_index", "session_facts"],
+    "database": "127.0.0.1:54420/memory_benchmark",
+    "model": "qwen3.8-27b"
+  },
+  "prepared": {
+    "histories": 1,
+    "raw_sources": 19,
+    "indexed_chunks": 19,
+    "nights": 0,
+    "failed_wiki_nights": 0,
+    "failed_day_reads": 0,
+    "wiki_pages": 0,
+    "dailies": 0,
+    "seconds": 274.730905809
+  },
+  "model_usage": {
+    "preparation": {
+      "calls": 5,
+      "prompt": 77169,
+      "cached": 0,
+      "completion": 24886,
+      "failures": 0
+    },
+    "judge": {
+      "calls": 75,
+      "prompt": 43203,
+      "cached": 0,
+      "completion": 14226,
+      "failures": 0
+    }
+  },
+  "arms": {
+    "none": {
+      "rounds": [0, 0.08333333333333333, 0.08333333333333333],
+      "mean": 0.05555555555555555,
+      "min": 0,
+      "max": 0.08333333333333333,
+      "errors": 0,
+      "by_type": {
+        "1": 0,
+        "2": 0.1111111111111111,
+        "3": 0.08333333333333333,
+        "4": 0
+      },
+      "tokens": {
+        "prompt": 2586,
+        "completion": 8527
+      },
+      "seconds_per_answer": 8.315387935277775,
+      "tool_calls_per_answer": 0
+    },
+    "search": {
+      "rounds": [1, 1, 0.9166666666666666],
+      "mean": 0.9722222222222222,
+      "min": 0.9166666666666666,
+      "max": 1,
+      "errors": 0,
+      "by_type": {
+        "1": 0.9166666666666666,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "tokens": {
+        "prompt": 803226,
+        "completion": 23900
+      },
+      "seconds_per_answer": 33.47226868013888,
+      "tool_calls_per_answer": 1.8333333333333333
+    }
+  }
+}

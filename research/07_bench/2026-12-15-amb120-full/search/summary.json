@@ -1,0 +1,73 @@
+{
+  "plan": "locomo-amb120",
+  "cases": 120,
+  "source": {
+    "commit": "cf9ee3d123c5f563a8229a0ccd47da0923ddd14e",
+    "dirty_sha256": null
+  },
+  "state": {
+    "prepared_by": {
+      "commit": "cf9ee3d123c5f563a8229a0ccd47da0923ddd14e",
+      "dirty_sha256": null
+    },
+    "stages": [
+      "room_raw",
+      "raw_index",
+      "session_facts"
+    ],
+    "database": "127.0.0.1:54420/memory_benchmark",
+    "model": "qwen3.8-27b"
+  },
+  "prepared": {
+    "histories": 10,
+    "raw_sources": 272,
+    "indexed_chunks": 272,
+    "nights": 0,
+    "failed_wiki_nights": 0,
+    "failed_day_reads": 0,
+    "wiki_pages": 0,
+    "dailies": 0,
+    "seconds": 23806.745117091
+  },
+  "model_usage": {
+    "preparation": {
+      "calls": 60,
+      "prompt": 1040122,
+      "cached": 0,
+      "completion": 388314,
+      "failures": 0
+    },
+    "judge": {
+      "calls": 363,
+      "prompt": 205131,
+      "cached": 0,
+      "completion": 57426,
+      "failures": 0
+    }
+  },
+  "arms": {
+    "search": {
+      "rounds": [
+        0.7666666666666667,
+        0.8,
+        0.8583333333333333
+      ],
+      "mean": 0.8083333333333335,
+      "min": 0.7666666666666667,
+      "max": 0.8583333333333333,
+      "errors": 0,
+      "by_type": {
+        "1": 0.7,
+        "2": 0.8222222222222222,
+        "3": 0.8222222222222222,
+        "4": 0.8888888888888888
+      },
+      "tokens": {
+        "prompt": 10090165,
+        "completion": 260124
+      },
+      "seconds_per_answer": 35.92017693667499,
+      "tool_calls_per_answer": 2.1944444444444446
+    }
+  }
+}

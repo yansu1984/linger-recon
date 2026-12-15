@@ -1,0 +1,909 @@
+{
+  "case_id": "conv-42:17",
+  "arm": "search",
+  "round": 2,
+  "type": "2",
+  "unanswerable": false,
+  "question": "What movie did Joanna watch on 1 May, 2022?",
+  "gold": "Lord of the Rings",
+  "source": {
+    "commit": "cf9ee3d123c5f563a8229a0ccd47da0923ddd14e",
+    "dirty_sha256": null
+  },
+  "record": {
+    "answer": "\n\nBased on a conversation from May 2, 2022, where Joanna told Nate she \"took your recommendation and watched *The Lord of the Rings* Trilogy last night,\" the movie Joanna watched on May 1, 2022 was **The Lord of the Rings** Trilogy.",
+    "requested_model": "qwen3.8-27b",
+    "response_models": [
+      "qwen3.8-27b",
+      "qwen3.8-27b",
+      "qwen3.8-27b"
+    ],
+    "rounds": 3,
+    "tool_calls": [
+      {
+        "round": 1,
+        "name": "knowledge_search",
+        "input": {
+          "query": "Joanna movie watched",
+          "event-from": "2022-05-01",
+          "event-to": "2022-05-01",
+          "alternates": [
+            "film",
+            "movie",
+            "cinema",
+            "watched",
+            "saw"
+          ]
+        },
+        "output": {
+          "schemaVersion": 2,
+          "status": "partial",
+          "gaps": [
+            {
+              "code": "results_trimmed"
+            }
+          ],
+          "indexedAt": "2022-11-11T00:00:00.000Z",
+          "page": 1,
+          "nextPage": 2,
+          "facts": [
+            {
+              "text": "Joanna took a road trip to Woodhaven, a small town in the Midwest, for research for her next movie. She saw lovely scenery, historic buildings, and found a cool old book collection at the library, including a book from the 1900s with stories and sketches about the town and its people. | When: Before July 10, 2022 | Involving: Joanna | Research for her next movie; much-needed break",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "Woodhaven",
+                "road trip",
+                "movie research"
+              ],
+              "occurredStart": "2022-07-01",
+              "occurredEnd": "2022-07-09",
+              "mentionedAt": "2022-07-10T06:34:00.000Z",
+              "evidenceId": "raw_305d8988c790ce6f_6597fd5298de4017",
+              "sectionId": "chunk-6597fd5298de4017-0"
+            },
+            {
+              "text": "Joanna watched a classic movie around October 5-8, 2022, that she rated 9-10 out of 10. She described it as gripping with great actors. | When: Around 2022-10-05 to 2022-10-08 | Involving: Joanna",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "movie",
+                "classic film"
+              ],
+              "occurredStart": "2022-10-05",
+              "occurredEnd": "2022-10-08",
+              "mentionedAt": "2022-10-09T02:58:12.000Z",
+              "evidenceId": "raw_f8b7b1d7d0f6bb7f_ab752df3f16ab351",
+              "sectionId": "chunk-ab752df3f16ab351-4687"
+            },
+            {
+              "text": "Joanna set up meetings with movie producers to discuss her script. The meetings went well — producers were interested and excited, especially about the self-discovery elements. She felt confident, validated, and hopeful. | When: 2022-11-04 | Involving: Joanna | Milestone in her writing/film career",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "user",
+                "movie producers",
+                "script"
+              ],
+              "occurredStart": "2022-11-04",
+              "occurredEnd": "2022-11-04",
+              "mentionedAt": "2022-11-04T07:56:00.000Z",
+              "evidenceId": "raw_03cdd81762d65187_d0c315479172c3b0",
+              "sectionId": "chunk-d0c315479172c3b0-0"
+            },
+            {
+              "text": "Nate refers to Joanna as the author of a published movie, indicating she had previously had a movie script published. | Involving: Joanna | Context for her writing career",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "movie",
+                "Nate"
+              ],
+              "mentionedAt": "2022-07-10T06:34:14.000Z",
+              "evidenceId": "raw_305d8988c790ce6f_6597fd5298de4017",
+              "sectionId": "chunk-6597fd5298de4017-4883"
+            },
+            {
+              "text": "Joanna started working on a book recently, inspired by the success of her movie. | When: Before July 10, 2022 | Involving: Joanna | Her movie did well",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "book",
+                "movie"
+              ],
+              "occurredStart": "2022-07-01",
+              "occurredEnd": "2022-07-10",
+              "mentionedAt": "2022-07-10T06:34:06.000Z",
+              "evidenceId": "raw_305d8988c790ce6f_6597fd5298de4017",
+              "sectionId": "chunk-6597fd5298de4017-2435"
+            },
+            {
+              "text": "Joanna watched the movie 'Little Women' and loved it, describing it as a great story about sisterhood, love, and reaching for your dreams. She recommended it to Nate. | When: 2022-02-07 | Involving: Joanna, Nate",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "Nate",
+                "Little Women"
+              ],
+              "occurredStart": "2022-02-07",
+              "occurredEnd": "2022-02-07",
+              "mentionedAt": "2022-02-07T01:27:14.000Z",
+              "evidenceId": "raw_2a6ef28184a794c9_3adc7ece5f1f1cca",
+              "sectionId": "chunk-3adc7ece5f1f1cca-4790"
+            }
+          ],
+          "items": [
+            {
+              "citeAs": "S1",
+              "evidenceId": "raw_f8b7b1d7d0f6bb7f_ab752df3f16ab351",
+              "kind": "room",
+              "title": "2022-10-09 Nate & Joanna",
+              "timeHint": "2022-10-09",
+              "content": "…\n\n## 2022-10-09T10:58:16+08:00 · Nate\n\n…\n\nI recently saw a movie that blew my mind with all the twists and dream stuff, I think it was called \"Inception\". I've also been playing a game nonstop with a great futuristic setting and gameplay called \"Cyberpunk 2077\". Have you seen or played anything good lately?\n\n## 2022-10-09T10:58:17+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_36dadf470df1d86586e1c78394f64289\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nI watched a classic movie the other day that was awesome - the story was so gripping and the actors were great! It really stuck with me.\n[Provided image caption] a photo of a framed movie poster with a signed picture\n\n## 2022-10-09T10:58:18+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_650a1f81f17c3465855baaa3c69b7dd0\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nWow, that must have been awesome! What would you rate it?\n\n## 2022-10-09T10:58:19+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_5fb0fd5dbdedb7999d96ac572a0d59f1\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nWell, it was amazing, so probably 9 or 10 o…",
+              "sections": [
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-2221",
+                  "title": "2022-10-09T10:58:05+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-4687",
+                  "title": "2022-10-09T10:58:12+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-7236",
+                  "title": "2022-10-09T10:58:20+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-9371",
+                  "title": "2022-10-09T10:58:26+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_1544290fb2e616bb4c4797920ee0db3ef3de4d68"
+            },
+            {
+              "citeAs": "S2",
+              "evidenceId": "raw_2a6ef28184a794c9_3adc7ece5f1f1cca",
+              "kind": "room",
+              "title": "2022-02-07 Joanna & Nate",
+              "timeHint": "2022-02-07",
+              "content": "…\n\n## 2022-02-07T09:27:16+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_7f01afa70dd2e34432387578ff857254\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nI just watched \"Little Women\" and it was amazing! It's a great story about sisterhood, love, and reaching for your dreams. Definitely a must-see!\n\n## 2022-02-07T09:27:17+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_d60ce67f8b105351672dfd657c930b2d\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nOh, that sounds like a great one! I'll definitely add it to my list. Thanks for the recommendation!\n\n## 2022-02-07T09:27:18+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_2888d6214d942fd24c7c2e2cb18fc462\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nAnytime! I'm always down to give movie reccomendations.\n\n## 2022-02-07T09:27:19+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_dc0b566a45dcfb0251717ab651c4fad1\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nGood to know! I'll be sure to give you a shout whenever I run out of things to watch!\n\n## 2022-02-07T09:27:20+08:00 · Joanna\n\nMess…",
+              "sections": [
+                {
+                  "sectionId": "chunk-3adc7ece5f1f1cca-0",
+                  "title": "2022-02-07T09:27:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-3adc7ece5f1f1cca-2213",
+                  "title": "2022-02-07T09:27:06+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-3adc7ece5f1f1cca-4790",
+                  "title": "2022-02-07T09:27:14+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_21974d1105463b665d67d03d5991631be45d784c"
+            },
+            {
+              "citeAs": "S3",
+              "evidenceId": "raw_edeabbbe8b1bb52f_499047371b532eb2",
+              "kind": "room",
+              "title": "2022-01-21 Nate & Joanna",
+              "timeHint": "2022-01-21",
+              "content": "…\n\n## 2022-01-21T19:31:17+08:00 · Joanna\n\n…\n\nYep, that movie is awesome. I first watched it around 3 years ago. I even went out and got a physical copy!\n[Provided image caption] a photo of a dvd on a table with a blurry background\n\n## 2022-01-21T19:31:18+08:00 · Nate",
+              "sections": [
+                {
+                  "sectionId": "chunk-499047371b532eb2-0",
+                  "title": "2022-01-21T19:31:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-499047371b532eb2-2692",
+                  "title": "2022-01-21T19:31:10+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-499047371b532eb2-5136",
+                  "title": "2022-01-21T19:31:18+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_6564d931fc433ce88f7b9d5ed13f9894e52e6118"
+            },
+            {
+              "citeAs": "S4",
+              "evidenceId": "raw_ea76c3e243c54c65_a388deef4df9a4b7",
+              "kind": "room",
+              "title": "2022-10-25 Nate & Joanna",
+              "timeHint": "2022-10-25",
+              "snippet": "## 2022-10-25T20:16:06+08:00 · Nate … Wow Joanna, those drawings are really incredible! What inspired you to create them? ## 2022-10-25T20:16:07+08:00 · Joanna Message metadata: {\"message_id\":\"me…",
+              "sections": [
+                {
+                  "sectionId": "chunk-a388deef4df9a4b7-0",
+                  "title": "2022-10-25T20:16:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-a388deef4df9a4b7-2375",
+                  "title": "2022-10-25T20:16:06+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-a388deef4df9a4b7-4807",
+                  "title": "2022-10-25T20:16:14+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_641816f9d48a67f270f9ebbc7318a953e5483768"
+            },
+            {
+              "citeAs": "S5",
+              "evidenceId": "raw_4ec5966167e62712_ac10b48e6ba6565a",
+              "kind": "room",
+              "title": "2022-10-06 Joanna & Nate",
+              "timeHint": "2022-10-06",
+              "snippet": "… Taking breaks and reducing stress is pretty nice! Have you watched any good movies recently? I could use some recommendations! ## 2022-10-06T11:15:07+08:00 · Nate Message metadata: {\"message_id\":\"m…",
+              "sections": [
+                {
+                  "sectionId": "chunk-ac10b48e6ba6565a-0",
+                  "title": "2022-10-06T11:15:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-ac10b48e6ba6565a-2215",
+                  "title": "2022-10-06T11:15:06+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-ac10b48e6ba6565a-4547",
+                  "title": "2022-10-06T11:15:12+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_415846f9ea65f7a2617664646a21676aa3411d70"
+            },
+            {
+              "citeAs": "S6",
+              "evidenceId": "raw_cfc7d401f3222fbc_badb482bceba7873",
+              "kind": "room",
+              "title": "2022-11-11 Joanna & Nate",
+              "timeHint": "2022-11-11",
+              "snippet": "… ## 2022-11-11T00:06:01+08:00 · Nate … Congrats, Joanna! Not surprised at all that your hard work paid off. Must feel awesome to see your script come alive in a movie! Pretty cool when something you…",
+              "sections": [
+                {
+                  "sectionId": "chunk-badb482bceba7873-0",
+                  "title": "2022-11-11T00:06:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-badb482bceba7873-2338",
+                  "title": "2022-11-11T00:06:06+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_10380e82701647aee7e354faa91a7e615eaa7607"
+            },
+            {
+              "citeAs": "S7",
+              "evidenceId": "raw_df1ffad3419be53c_f8d1a905c1bb599f",
+              "kind": "room",
+              "title": "2022-05-02 Joanna & Nate",
+              "timeHint": "2022-05-02",
+              "snippet": "## 2022-05-02T11:54:00+08:00 · Joanna Message metadata: {\"message_id\":\"message_b2c9278a50a13b3428d46cb502291b8b\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"} Hey Nate, …",
+              "sections": [
+                {
+                  "sectionId": "chunk-f8d1a905c1bb599f-0",
+                  "title": "2022-05-02T11:54:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-f8d1a905c1bb599f-2348",
+                  "title": "2022-05-02T11:54:07+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_25abd2b90e7bdc77580d6129e31ec73659d2e1dd"
+            },
+            {
+              "citeAs": "S8",
+              "evidenceId": "raw_f58e0a2d8fc4fb8a_171d56cf9803effc",
+              "kind": "room",
+              "title": "2022-11-09 Nate & Joanna",
+              "timeHint": "2022-11-09",
+              "snippet": "## 2022-11-09T17:54:07+08:00 · Joanna Message metadata: {\"message_id\":\"message_4a7ae6c9bf280301b868a6d5ce9ab4a5\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"} Yup! I wor…",
+              "sections": [
+                {
+                  "sectionId": "chunk-171d56cf9803effc-0",
+                  "title": "2022-11-09T17:54:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-171d56cf9803effc-2436",
+                  "title": "2022-11-09T17:54:07+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-171d56cf9803effc-4714",
+                  "title": "2022-11-09T17:54:13+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-171d56cf9803effc-7074",
+                  "title": "2022-11-09T17:54:20+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_6fe1c320f1121296c39447780301920d7e3528dd"
+            },
+            {
+              "citeAs": "S9",
+              "evidenceId": "raw_e9c8648dd5a54215_f3e73e4ba40e1371",
+              "kind": "room",
+              "title": "2022-11-07 Nate & Joanna",
+              "timeHint": "2022-11-07",
+              "snippet": "## 2022-11-07T20:10:26+08:00 · Nate … For sure! That's why I love when you give me movie reccomendations, I usually like them a lot more then if I were to just watch some random one. ## 2022-11-07…",
+              "sections": [
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-0",
+                  "title": "2022-11-07T20:10:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-2235",
+                  "title": "2022-11-07T20:10:05+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-4461",
+                  "title": "2022-11-07T20:10:11+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-9198",
+                  "title": "2022-11-07T20:10:26+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_aacc36759f4a8ed9c800388894a37bc1ec2f6fb9"
+            },
+            {
+              "citeAs": "S10",
+              "evidenceId": "raw_305d8988c790ce6f_6597fd5298de4017",
+              "kind": "room",
+              "title": "2022-07-10 Nate & Joanna",
+              "timeHint": "2022-07-10",
+              "snippet": "## 2022-07-10T14:34:00+08:00 · Nate … Hey Joanna, check this out! I won my fourth video game tournament on Friday! It was awesome competing and showing off my skills - and the victory was indescrib…",
+              "sections": [
+                {
+                  "sectionId": "chunk-6597fd5298de4017-0",
+                  "title": "2022-07-10T14:34:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-6597fd5298de4017-2435",
+                  "title": "2022-07-10T14:34:06+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-6597fd5298de4017-4883",
+                  "title": "2022-07-10T14:34:14+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_c44f4b40d47fe808e6a03014e97fc11dfd779f0f"
+            },
+            {
+              "citeAs": "S11",
+              "evidenceId": "raw_03cdd81762d65187_d0c315479172c3b0",
+              "kind": "room",
+              "title": "2022-11-04 Joanna & Nate",
+              "timeHint": "2022-11-04",
+              "snippet": "## 2022-11-04T15:56:00+08:00 · Joanna Message metadata: {\"message_id\":\"message_62f169c160c0023c4b709750e6caf815\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"} Wow, Nate,…",
+              "sections": [
+                {
+                  "sectionId": "chunk-d0c315479172c3b0-0",
+                  "title": "2022-11-04T15:56:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-d0c315479172c3b0-2285",
+                  "title": "2022-11-04T15:56:05+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-d0c315479172c3b0-4617",
+                  "title": "2022-11-04T15:56:12+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-d0c315479172c3b0-7190",
+                  "title": "2022-11-04T15:56:21+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_72598e3a6894f608a76bc50257595be92ff627fd"
+            },
+            {
+              "citeAs": "S12",
+              "evidenceId": "raw_939fd2d7c84e0194_20fcc4473cfbeaa3",
+              "kind": "room",
+              "title": "2022-10-21 Nate & Joanna",
+              "timeHint": "2022-10-21",
+              "snippet": "… ## 2022-10-21T14:01:12+08:00 · Nate … Bummer, Joanna. Is this the one you sent to a film contest? Rejections suck, but don't forget they don't define you. Keep at it and you'll find the perfect opp…",
+              "sections": [
+                {
+                  "sectionId": "chunk-20fcc4473cfbeaa3-0",
+                  "title": "2022-10-21T14:01:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-20fcc4473cfbeaa3-2299",
+                  "title": "2022-10-21T14:01:07+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-20fcc4473cfbeaa3-4845",
+                  "title": "2022-10-21T14:01:15+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_9091d8293801cdcd0364172b487844018ae40dad"
+            }
+          ],
+          "summaries": []
+        },
+        "seconds": 0.018383059999905527
+      },
+      {
+        "round": 2,
+        "name": "knowledge_read",
+        "input": {
+          "evidenceId": "raw_df1ffad3419be53c_f8d1a905c1bb599f",
+          "sectionIds": [
+            "chunk-f8d1a905c1bb599f-0",
+            "chunk-f8d1a905c1bb599f-2348"
+          ]
+        },
+        "output": {
+          "schemaVersion": 1,
+          "evidenceId": "raw_df1ffad3419be53c_f8d1a905c1bb599f",
+          "title": "2022-05-02 Joanna & Nate",
+          "source": {
+            "kind": "room",
+            "ref": "raw_df1ffad3419be53c_f8d1a905c1bb599f",
+            "label": "2022-05-02 Joanna & Nate"
+          },
+          "timeHint": "2022-05-02",
+          "directory": [
+            {
+              "id": "chunk-f8d1a905c1bb599f-0",
+              "level": 2,
+              "title": "2022-05-02T11:54:00+08:00 · Joanna"
+            },
+            {
+              "id": "chunk-f8d1a905c1bb599f-2348",
+              "level": 2,
+              "title": "2022-05-02T11:54:07+08:00 · Nate"
+            },
+            {
+              "id": "chunk-f8d1a905c1bb599f-4646",
+              "level": 2,
+              "title": "2022-05-02T11:54:13+08:00 · Nate"
+            }
+          ],
+          "sections": [
+            {
+              "id": "chunk-f8d1a905c1bb599f-0",
+              "title": "2022-05-02T11:54:00+08:00 · Joanna",
+              "level": 2,
+              "offset": 0,
+              "content": "## 2022-05-02T11:54:00+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_b2c9278a50a13b3428d46cb502291b8b\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nHey Nate, how's it going? I took your reccomendation and watched \"The Lord of the Rings\" Trilogy last night! It was awesome!\n[Provided image caption] a photo of a person holding a book openhemer\n\n## 2022-05-02T11:54:01+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_de6d5c5833cac750070e361fbe87e360\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nGlad to hear you enjoyed it! It's probably the greatest trilogy of all time! As for me, life's been ok, just taking care of this.\n[Provided image caption] a photo of a gaming room with a computer and a gaming chair\n\n## 2022-05-02T11:54:02+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_7ba1929a37f3edefb76d2861f91b9bf3\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nWow, Nate! I'm proud of what you did. Your gaming room looks great - have you been gaming a lot recently?\n\n## 2022-05-02T11:54:03+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_37199f02575f155dd8d07f474e482b50\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nGaming has been my focus - practicing a lot and even winning a few tournaments. Last week I won my second tournament!\n[Provided image caption] a photo of a woman with purple hair and a black dress\n\n## 2022-05-02T11:54:04+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_32020a0da03bd3e5d993711d1be95410\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nWow, congrats! What game were you playing?\n\n## 2022-05-02T11:54:05+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_d705515e52bcfd5957299f8ca8bfcd81\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nThanks! I usually play CS:GO, but I tried my hand at the local Street Fighter tournament this time since I play that game a lot with my friends, and turns out I'm really good!\n\n## 2022-05-02T11:54:06+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_38bba2e311d78ca45d2c2d883128d693\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nNice! That must have been a surprise. How did it feel to finally win one?\n\n",
+              "truncated": false
+            },
+            {
+              "id": "chunk-f8d1a905c1bb599f-2348",
+              "title": "2022-05-02T11:54:07+08:00 · Nate",
+              "level": 2,
+              "offset": 0,
+              "content": "## 2022-05-02T11:54:07+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_347ffe89dbd35bae10bd17189b810cbc\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nIt was super awesome! So much adrenaline went into that last match, and the other finalist even shook my hand! Enough about me though, how about you? What have you been up to?\n\n## 2022-05-02T11:54:08+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_a022a61f872d5cb8f38d8e2ebb8f5122\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nNot much is new other than the screenplay. Been working on some projects and testing out dairy-free dessert recipes for friends and fam. Here's a pic of a cake I made recently!\n[Provided image caption] a photo of a cake with white frosting on a wooden table\n\n## 2022-05-02T11:54:09+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_659c602eedf0fd52ee23a3caf95c518d\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nThat looks really good! I love the way the frosting turned out!\n\n## 2022-05-02T11:54:10+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_181cb9ece1a6f2637ce9399240d6e7a6\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nThanks! It's dairy-free vanilla with strawberry filling and coconut cream frosting. I gotta say, I really like your coconut reccomendation you gave a while back!\n\n## 2022-05-02T11:54:11+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_1e34a26d26beb6a52083d1e64f317e2b\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nWow, Joanna, that looks amazing! I bet it tastes great - you're so talented at making dairy-free desserts!\n\n## 2022-05-02T11:54:12+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_912736e2c4a7a0c4f0f88928dfa9c049\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nThanks Nate! I really appreciate it. I love experimenting in the kitchen, coming up with something tasty. Cooking and baking are my creative outlets. Especially when I'm snackin' dairy-free, trying to make the desserts just as delicious - it's a rewarding challenge! Seeing the smiles on everyone's faces when they try it - it's a total win!\n\n## 2022-05-02T11:54:13+08:00 · Nate\n\n",
+              "truncated": false
+            }
+          ],
+          "missingSections": [],
+          "complete": true
+        },
+        "seconds": 0.0013363390006124972
+      },
+      {
+        "round": 2,
+        "name": "knowledge_search",
+        "input": {
+          "query": "movie watched May 1 2022",
+          "event-from": "2022-04-30",
+          "event-to": "2022-05-02",
+          "alternates": [
+            "watched film",
+            "saw a movie",
+            "cinema"
+          ]
+        },
+        "output": {
+          "schemaVersion": 2,
+          "status": "partial",
+          "gaps": [
+            {
+              "code": "results_trimmed"
+            }
+          ],
+          "indexedAt": "2022-11-11T00:00:00.000Z",
+          "page": 1,
+          "nextPage": 2,
+          "facts": [
+            {
+              "text": "Joanna took a road trip to Woodhaven, a small town in the Midwest, for research for her next movie. She saw lovely scenery, historic buildings, and found a cool old book collection at the library, including a book from the 1900s with stories and sketches about the town and its people. | When: Before July 10, 2022 | Involving: Joanna | Research for her next movie; much-needed break",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "Woodhaven",
+                "road trip",
+                "movie research"
+              ],
+              "occurredStart": "2022-07-01",
+              "occurredEnd": "2022-07-09",
+              "mentionedAt": "2022-07-10T06:34:00.000Z",
+              "evidenceId": "raw_305d8988c790ce6f_6597fd5298de4017",
+              "sectionId": "chunk-6597fd5298de4017-0"
+            },
+            {
+              "text": "Joanna worked on a script, created a plan for getting it made into a movie, and pitched it to some producers on November 8, 2022; they really liked it, giving her a big confidence boost | When: 2022-11-08 | Involving: Joanna",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "screenplay",
+                "movie",
+                "producers"
+              ],
+              "occurredStart": "2022-11-08",
+              "occurredEnd": "2022-11-08",
+              "mentionedAt": "2022-11-09T09:54:07.000Z",
+              "evidenceId": "raw_f58e0a2d8fc4fb8a_171d56cf9803effc",
+              "sectionId": "chunk-171d56cf9803effc-2436"
+            },
+            {
+              "text": "Joanna took a photo of a sunflower in a field with a sunset on a hike last summer (summer 2022 or earlier) near Fort Wayne | When: Summer 2021 or Summer 2022 | Involving: Joanna | The sunset and surrounding beauty were incredible",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "Fort Wayne",
+                "hiking",
+                "photography"
+              ],
+              "occurredStart": "2021-06-01",
+              "occurredEnd": "2022-08-31",
+              "mentionedAt": "2022-11-09T09:54:20.000Z",
+              "evidenceId": "raw_f58e0a2d8fc4fb8a_171d56cf9803effc",
+              "sectionId": "chunk-171d56cf9803effc-7074"
+            },
+            {
+              "text": "Nate won his second gaming tournament the week of April 25 – May 1, 2022. It was a local Street Fighter tournament; he usually plays CS:GO but plays Street Fighter a lot with his friends. | When: 2022-04-25 to 2022-05-01 | Involving: Nate",
+              "factType": "world",
+              "entities": [
+                "Nate",
+                "Street Fighter",
+                "CS:GO",
+                "gaming tournament"
+              ],
+              "occurredStart": "2022-04-25",
+              "occurredEnd": "2022-05-01",
+              "mentionedAt": "2022-05-02T03:54:00.000Z",
+              "evidenceId": "raw_df1ffad3419be53c_f8d1a905c1bb599f",
+              "sectionId": "chunk-f8d1a905c1bb599f-0"
+            },
+            {
+              "text": "Joanna watched a classic movie around October 5-8, 2022, that she rated 9-10 out of 10. She described it as gripping with great actors. | When: Around 2022-10-05 to 2022-10-08 | Involving: Joanna",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "movie",
+                "classic film"
+              ],
+              "occurredStart": "2022-10-05",
+              "occurredEnd": "2022-10-08",
+              "mentionedAt": "2022-10-09T02:58:12.000Z",
+              "evidenceId": "raw_f8b7b1d7d0f6bb7f_ab752df3f16ab351",
+              "sectionId": "chunk-ab752df3f16ab351-4687"
+            },
+            {
+              "text": "Joanna finished her first full screenplay and printed it on Friday, January 21, 2022. It's a mix of drama and romance. She feels a mix of relief, excitement, and anxiety. She plans to submit it to film festivals and hopes to get producers and directors to check it out. | When: 2022-01-21 | Involving: Joanna | A major milestone in her writing career",
+              "factType": "world",
+              "entities": [
+                "Joanna",
+                "screenplay",
+                "drama",
+                "romance",
+                "film festivals",
+                "producers",
+                "directors"
+              ],
+              "occurredStart": "2022-01-21",
+              "occurredEnd": "2022-01-21",
+              "mentionedAt": "2022-01-23T06:01:00.000Z",
+              "evidenceId": "raw_b3120ea362b58620_d91629d36ad8cbb3",
+              "sectionId": "chunk-d91629d36ad8cbb3-0"
+            }
+          ],
+          "items": [
+            {
+              "citeAs": "S1",
+              "evidenceId": "raw_f8b7b1d7d0f6bb7f_ab752df3f16ab351",
+              "kind": "room",
+              "title": "2022-10-09 Nate & Joanna",
+              "timeHint": "2022-10-09",
+              "content": "…\n\n## 2022-10-09T10:58:16+08:00 · Nate\n\n…\n\nI recently saw a movie that blew my mind with all the twists and dream stuff, I think it was called \"Inception\". I've also been playing a game nonstop with a great futuristic setting and gameplay called \"Cyberpunk 2077\". Have you seen or played anything good lately?\n\n## 2022-10-09T10:58:17+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_36dadf470df1d86586e1c78394f64289\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nI watched a classic movie the other day that was awesome - the story was so gripping and the actors were great! It really stuck with me.\n[Provided image caption] a photo of a framed movie poster with a signed picture\n\n## 2022-10-09T10:58:18+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_650a1f81f17c3465855baaa3c69b7dd0\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nWow, that must have been awesome! What would you rate it?\n\n## 2022-10-09T10:58:19+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_5fb0fd5dbdedb7999d96ac572a0d59f1\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nWell, it was amazing, so probably 9 or 10 o…",
+              "sections": [
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-0",
+                  "title": "2022-10-09T10:58:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-2221",
+                  "title": "2022-10-09T10:58:05+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-4687",
+                  "title": "2022-10-09T10:58:12+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-ab752df3f16ab351-7236",
+                  "title": "2022-10-09T10:58:20+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_1544290fb2e616bb4c4797920ee0db3ef3de4d68"
+            },
+            {
+              "citeAs": "S2",
+              "evidenceId": "raw_edeabbbe8b1bb52f_499047371b532eb2",
+              "kind": "room",
+              "title": "2022-01-21 Nate & Joanna",
+              "timeHint": "2022-01-21",
+              "content": "…\n\n## 2022-01-21T19:31:17+08:00 · Joanna\n\n…\n\nYep, that movie is awesome. I first watched it around 3 years ago. I even went out and got a physical copy!\n[Provided image caption] a photo of a dvd on a table with a blurry background\n\n## 2022-01-21T19:31:18+08:00 · Nate",
+              "sections": [
+                {
+                  "sectionId": "chunk-499047371b532eb2-0",
+                  "title": "2022-01-21T19:31:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-499047371b532eb2-2692",
+                  "title": "2022-01-21T19:31:10+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-499047371b532eb2-5136",
+                  "title": "2022-01-21T19:31:18+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_6564d931fc433ce88f7b9d5ed13f9894e52e6118"
+            },
+            {
+              "citeAs": "S3",
+              "evidenceId": "raw_2a6ef28184a794c9_3adc7ece5f1f1cca",
+              "kind": "room",
+              "title": "2022-02-07 Joanna & Nate",
+              "timeHint": "2022-02-07",
+              "content": "…\n\n## 2022-02-07T09:27:16+08:00 · Joanna\n\n…\n\nI just watched \"Little Women\" and it was amazing! It's a great story about sisterhood, love, and reaching for your dreams. Definitely a must-see!\n\n## 2022-02-07T09:27:17+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_d60ce67f8b105351672dfd657c930b2d\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nOh, that sounds like a great one! I'll definitely add it to my list. Thanks for the recommendation!\n\n## 2022-02-07T09:27:18+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_2888d6214d942fd24c7c2e2cb18fc462\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nAnytime! I'm always down to give movie reccomendations.\n\n## 2022-02-07T09:27:19+08:00 · Nate\n\nMessage metadata: {\"message_id\":\"message_dc0b566a45dcfb0251717ab651c4fad1\",\"author_actor_id\":\"human_bench_24e94334debed13f4874bdf3\",\"author_kind\":\"human\"}\n\nGood to know! I'll be sure to give you a shout whenever I run out of things to watch!\n\n## 2022-02-07T09:27:20+08:00 · Joanna\n\nMessage metadata: {\"message_id\":\"message_840d085ace7b42215328d65de0650f7a\",\"author_actor_id\":\"actor_8ff33c3f6c07b1405d71246d\",\"author_kind\":\"human\"}\n\nS…",
+              "sections": [
+                {
+                  "sectionId": "chunk-3adc7ece5f1f1cca-0",
+                  "title": "2022-02-07T09:27:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-3adc7ece5f1f1cca-2213",
+                  "title": "2022-02-07T09:27:06+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-3adc7ece5f1f1cca-4790",
+                  "title": "2022-02-07T09:27:14+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_21974d1105463b665d67d03d5991631be45d784c"
+            },
+            {
+              "citeAs": "S4",
+              "evidenceId": "raw_df1ffad3419be53c_f8d1a905c1bb599f",
+              "kind": "room",
+              "title": "2022-05-02 Joanna & Nate",
+              "timeHint": "2022-05-02",
+              "snippet": "## 2022-05-02T11:54:00+08:00 · Joanna … Hey Nate, how's it going? I took your reccomendation and watched \"The Lord of the Rings\" Trilogy last night! It was awesome! [Provided image caption] a photo…",
+              "sections": [
+                {
+                  "sectionId": "chunk-f8d1a905c1bb599f-0",
+                  "title": "2022-05-02T11:54:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-f8d1a905c1bb599f-2348",
+                  "title": "2022-05-02T11:54:07+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_25abd2b90e7bdc77580d6129e31ec73659d2e1dd"
+            },
+            {
+              "citeAs": "S5",
+              "evidenceId": "raw_b3120ea362b58620_d91629d36ad8cbb3",
+              "kind": "room",
+              "title": "2022-01-23 Joanna & Nate",
+              "timeHint": "2022-01-23",
+              "snippet": "… ## 2022-01-23T14:01:06+08:00 · Joanna … Woohoo, Nate! I'm feeling a rollercoaster of emotions - relief, excitement, some anxiety - over finishing this project. Now I'm gonna submit it to some film …",
+              "sections": [
+                {
+                  "sectionId": "chunk-d91629d36ad8cbb3-0",
+                  "title": "2022-01-23T14:01:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-d91629d36ad8cbb3-2431",
+                  "title": "2022-01-23T14:01:08+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-d91629d36ad8cbb3-4897",
+                  "title": "2022-01-23T14:01:16+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-d91629d36ad8cbb3-7523",
+                  "title": "2022-01-23T14:01:25+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_57bec86ca0270d0bb8e7c52d7f2542768428fb86"
+            },
+            {
+              "citeAs": "S6",
+              "evidenceId": "raw_ea76c3e243c54c65_a388deef4df9a4b7",
+              "kind": "room",
+              "title": "2022-10-25 Nate & Joanna",
+              "timeHint": "2022-10-25",
+              "snippet": "… ## 2022-10-25T20:16:09+08:00 · Joanna … I got ideas from everywhere: people I know, stuff I saw, even what I imagined. It's cool to see how an idea takes shape into a person with their own wants, w…",
+              "sections": [
+                {
+                  "sectionId": "chunk-a388deef4df9a4b7-0",
+                  "title": "2022-10-25T20:16:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-a388deef4df9a4b7-2375",
+                  "title": "2022-10-25T20:16:06+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-a388deef4df9a4b7-4807",
+                  "title": "2022-10-25T20:16:14+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-a388deef4df9a4b7-7296",
+                  "title": "2022-10-25T20:16:22+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_641816f9d48a67f270f9ebbc7318a953e5483768"
+            },
+            {
+              "citeAs": "S7",
+              "evidenceId": "raw_4ec5966167e62712_ac10b48e6ba6565a",
+              "kind": "room",
+              "title": "2022-10-06 Joanna & Nate",
+              "timeHint": "2022-10-06",
+              "snippet": "… ## 2022-10-06T11:15:07+08:00 · Nate … I watched \"Little Women\" recently, and it was great! The acting was awesome and the story was so captivating. Definitely a good one! ## 2022-10-06T11:15:08+08…",
+              "sections": [
+                {
+                  "sectionId": "chunk-ac10b48e6ba6565a-0",
+                  "title": "2022-10-06T11:15:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-ac10b48e6ba6565a-2215",
+                  "title": "2022-10-06T11:15:06+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-ac10b48e6ba6565a-4547",
+                  "title": "2022-10-06T11:15:12+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_415846f9ea65f7a2617664646a21676aa3411d70"
+            },
+            {
+              "citeAs": "S8",
+              "evidenceId": "raw_cfc7d401f3222fbc_badb482bceba7873",
+              "kind": "room",
+              "title": "2022-11-11 Joanna & Nate",
+              "timeHint": "2022-11-11",
+              "snippet": "## 2022-11-11T00:06:00+08:00 · Joanna … Nate, can you believe it? I'm finally filming my own movie from the road-trip script! [Provided image caption] a photo of a person holding a clap board with …",
+              "sections": [
+                {
+                  "sectionId": "chunk-badb482bceba7873-0",
+                  "title": "2022-11-11T00:06:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-badb482bceba7873-2338",
+                  "title": "2022-11-11T00:06:06+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_10380e82701647aee7e354faa91a7e615eaa7607"
+            },
+            {
+              "citeAs": "S9",
+              "evidenceId": "raw_f58e0a2d8fc4fb8a_171d56cf9803effc",
+              "kind": "room",
+              "title": "2022-11-09 Nate & Joanna",
+              "timeHint": "2022-11-09",
+              "snippet": "## 2022-11-09T17:54:07+08:00 · Joanna … Yup! I worked hard on another script and eventually created a plan for getting it made into a movie. It was a ton of work but satisfying. I pitched it to som…",
+              "sections": [
+                {
+                  "sectionId": "chunk-171d56cf9803effc-0",
+                  "title": "2022-11-09T17:54:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-171d56cf9803effc-2436",
+                  "title": "2022-11-09T17:54:07+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-171d56cf9803effc-4714",
+                  "title": "2022-11-09T17:54:13+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-171d56cf9803effc-7074",
+                  "title": "2022-11-09T17:54:20+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_6fe1c320f1121296c39447780301920d7e3528dd"
+            },
+            {
+              "citeAs": "S10",
+              "evidenceId": "raw_e9c8648dd5a54215_f3e73e4ba40e1371",
+              "kind": "room",
+              "title": "2022-11-07 Nate & Joanna",
+              "timeHint": "2022-11-07",
+              "snippet": "## 2022-11-07T20:10:26+08:00 · Nate … For sure! That's why I love when you give me movie reccomendations, I usually like them a lot more then if I were to just watch some random one. ## 2022-11-07…",
+              "sections": [
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-0",
+                  "title": "2022-11-07T20:10:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-2235",
+                  "title": "2022-11-07T20:10:05+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-4461",
+                  "title": "2022-11-07T20:10:11+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-f3e73e4ba40e1371-9198",
+                  "title": "2022-11-07T20:10:26+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_aacc36759f4a8ed9c800388894a37bc1ec2f6fb9"
+            },
+            {
+              "citeAs": "S11",
+              "evidenceId": "raw_305d8988c790ce6f_6597fd5298de4017",
+              "kind": "room",
+              "title": "2022-07-10 Nate & Joanna",
+              "timeHint": "2022-07-10",
+              "snippet": "… ## 2022-07-10T14:34:01+08:00 · Joanna … Congrats, Nate! That's awesome! So proud of you. Your hard work really paid off - keep it up! BTW, I took a road trip for research for my next movie while yo…",
+              "sections": [
+                {
+                  "sectionId": "chunk-6597fd5298de4017-0",
+                  "title": "2022-07-10T14:34:00+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-6597fd5298de4017-2435",
+                  "title": "2022-07-10T14:34:06+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-6597fd5298de4017-4883",
+                  "title": "2022-07-10T14:34:14+08:00 · Nate"
+                }
+              ],
+              "roomId": "room_c44f4b40d47fe808e6a03014e97fc11dfd779f0f"
+            },
+            {
+              "citeAs": "S12",
+              "evidenceId": "raw_6e204e1d14ec22f2_721068f6fe8d0f4e",
+              "kind": "room",
+              "title": "2022-05-12 Joanna & Nate",
+              "timeHint": "2022-05-12",
+              "snippet": "… ## 2022-05-12T15:35:12+08:00 · Joanna … I always feel like I could write a whole movie when I'm out there in cool places like that! ## 2022-05-12T15:35:13+08:00 · Nate Message metadata: {\"message…",
+              "sections": [
+                {
+                  "sectionId": "chunk-721068f6fe8d0f4e-0",
+                  "title": "2022-05-12T15:35:00+08:00 · Joanna"
+                },
+                {
+                  "sectionId": "chunk-721068f6fe8d0f4e-2696",
+                  "title": "2022-05-12T15:35:09+08:00 · Nate"
+                },
+                {
+                  "sectionId": "chunk-721068f6fe8d0f4e-5102",
+                  "title": "2022-05-12T15:35:16+08:00 · Joanna"
+                }
+              ],
+              "roomId": "room_aa9e8b12f3b142b5f1ec33008679bbbc6aa68cbd"
+            }
+          ],
+          "summaries": []
+        },
+        "seconds": 0.021401525000110267
+      }
+    ],
+    "usage": {
+      "prompt": 33167,
+      "completion": 661
+    },
+    "seconds": 31.72052082999982
+  },
+  "judgment": {
+    "correct": true,
+    "reason": "The generated answer identifies 'The Lord of the Rings' which matches the gold answer 'Lord of the Rings'.",
+    "judge_model": "qwen3.8-27b"
+  }
+}
