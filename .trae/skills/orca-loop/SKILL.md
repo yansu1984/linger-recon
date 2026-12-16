@@ -48,6 +48,8 @@ python3 scripts/orca.py list
 
 ## 2. Worker 合同
 
+领取后可运行 `python3 scripts/orca.py worker-prompt <task>` 生成包含 token、草稿路径、反馈和纪律的完整提示，直接交给 subagent。
+
 给每个 subagent 的提示必须包含：完整任务 JSON、仓库/commit、`source_repo`、状态目录、claim token、draft 路径和以下纪律：
 
 1. 只回答该任务；先读最近入口/测试/文档，不整仓通读。需要其他问题的答案时，写入 followup，不扩大当前任务。

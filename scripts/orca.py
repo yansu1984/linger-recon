@@ -812,6 +812,44 @@ def cmd_stop_resume(orca: Orca, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_worker_prompt(orca: Orca, args: argparse.Namespace) -> int:
+    task = orca.load_task(args.task)
+    claim = orca.claim(args.task)
+    if not claim:
+        raise SystemExit("task is not claimed; run claim first")
+    feedback = task.get("feedback", [])
+    prompt = f"""你是 Orca worker，只负责 {task['id']}，不派生 subagent，不修改共享 research 文件，不 commit。
+
+工作区：{orca.log.parents[2] if orca.log.parent.name == 'evidence' else Path.cwd()}
+状态目录：{orca.state}
+任务：{task['title']}
+问题：{task['question']}
+建议范围：{', '.join(task.get('scope', [])) or '按证据需要自行缩小'}
+角色：{task.get('role')}
+claim token：{claim['token']}
+草稿路径：{claim['draft_path']}
+"""
+    if feedback:
+        prompt += "\n上一轮验收反馈（必须逐条修正）：\n" + "\n".join(
+            f"- {item.get('reason')}" for item in feedback
+        )
+    prompt += f"""
+
+纪律：
+1. 只回答这一个问题；不整仓通读。时间盒 {task.get('max_minutes', 20)} 分钟，超时就收敛为 PARTIAL/NOT_RUN。
+2. 不修改 EVIDENCE_LOG、findings、questions、report 或其他任务草稿；只写上述 draft_path 和 /tmp 原始结果。
+3. 草稿标题为 `### E-DRAFT <判断> @commit7`，包含 Claim/Source-type/Evidence/Test/Run/Counter-evidence/Confidence/Status/Implication 全部字段。
+4. 主动找反例。引用必须来自实际读取，行号对应固定 commit；未运行写 NOT_RUN 和原因。
+5. 草稿按公开标准脱敏：不得包含 token/cookie/密码/私人代理/内部 ID。
+6. 完成后执行：
+   python3 scripts/orca.py --state {orca.state} complete {task['id']} --token {claim['token']} --summary "<结论>"
+   无法完成时改用 --status blocked --reason "<具体阻塞>"。有后续问题时加 --followups <json-file>。
+7. 不要 merge，不要修改共享 findings。最后只返回 ≤200 字结论和草稿路径。
+"""
+    print(prompt)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", default="research/orca", help="state directory")
@@ -890,6 +928,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("followups")
     p.set_defaults(func=cmd_followups)
+
+    p = sub.add_parser("worker-prompt")
+    p.add_argument("task")
+    p.set_defaults(func=cmd_worker_prompt)
 
     for name in ("stop", "resume"):
         p = sub.add_parser(name)
