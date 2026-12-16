@@ -831,6 +831,19 @@
 - Confidence: High（本次运行结果与失败分类）/ Medium（机制归因与可推广性）
 - Status: VERIFIED（执行结果）；product 全量准确率 **NOT_MEASURED**
 - Implication: E-060 从"因超时未跑"更新为"已尝试长跑、在准备阶段中止且无评分"；任何 product vs search 全量优劣结论仍不可下。若要继续，需至少满足其一：更强且稳定的模型、放宽/修复历史 provenance 字面校验的实验分支、或按 history 分片并允许多日断点续跑；不得把本次失败写成 product 准确率 0% 或产品功能整体不可用（day_read 86/86 成功）
+- **后续修正（E-074，2026-12-16）**：本条反证 (a)"未逐页区分模型遗漏/渲染形式变化/校验器过严"已由源码机制分析收窄——728 个缺失 URL 全部是基线页旧引用的保存性失败（`missing_new_source` 全日志 0 次），"URL 渲染形式变化"分支概率低但未完全排除（候选字节未存档）；归因详表见 research/07_bench/2026-12-16-u10-wiki-failure-attribution.md
+
+### E-074 U10 归因闭合：69 个 Wiki 失败夜 = 30 网关（环境）+ 38 provenance（模型保存性失败为主、产品全有全无校验收窄）+ 1 invalid JSON（通道模糊）；missing_new_source 零出现——missing_source_coverage 实为"旧引用丢失"而非"新证据未覆盖" @5d3a4d33
+
+- Claim: 对 E-073 的 69 个失败夜做逐类归因。事件账本：144 条 `llm_wiki_generation_failed`（59 fetch failed + 81 coverage 候选被拒 + 4 invalid JSON）全部集中在运行日 2026-12-08；81 条 `wiki_candidate_rejected` 共 728 个 issue，**100% 为 missing_source_coverage**，每候选缺失中位 9 个（min 3、日志截断于 20）。源码机制：`requiredSourceUrls` = 基线已发布页面现存的全部消息 URL 仅剔除请求级 removed（agent-wiki-backend.ts:L1361-L1363），校验为逐字面子串 includes（wiki-candidate-validation.ts:L328-L339）；该 issue 无 `page` 字段，结构性避开 inherited→warnings 降级（L153-L166）与页面恢复（wiki-candidate-recovery.ts:L7-L23），`assertValidWikiCandidate` 直接抛错（L1013-L1020）→ 丢 1 个旧引用即整夜失败、仅一次重试。提示词与纠正回路均显式要求保留/声明删除引用（prompts/llm-wiki/README.md:L88-L92；wiki-page-template.ts:L1177/L1190-L1193）。**`missing_new_source` 全日志 0 次** → 728 个缺失全部是重写时丢失的旧引用。归因：30 网关夜=环境（事件集中单日、同期 day_read 86/86 成功）；38 provenance 夜=模型保存性失败为主（提示词已约束仍中位丢 9 引用）+ 产品全有全无严格性放大；1 invalid JSON 夜=网关通道模糊。重跑天花板：仅修网关 ≈47/86 夜可过，仍有 38 夜 provenance——同模型 product 全量不可行
+- Source-type: RUN+CODE
+- Evidence: research/07_bench/2026-12-16-u10-wiki-failure-attribution.md（逐类归因全文）; product-checkpoints/*.checkpoint.json（night 终态与 attempts）; product-wiki-log.jsonl（事件账本与 728 issue 统计）; apps/node-services/src/llm-wiki/agent-wiki-backend.ts:L1204-L1232、L1361-L1363@5d3a4d33（恢复循环跳过无 page issue；required 集合构成）; wiki-candidate-validation.ts:L153-L166、L328-L339、L1013-L1020@5d3a4d33（warnings 降级条件、字面校验、抛错）; wiki-candidate-recovery.ts:L7-L23@5d3a4d33（isWikiQualityWarning）; wiki-candidate-tree.ts:L196-L210@5d3a4d33（基线页 URL 扫描）; wiki-page-template.ts:L1177、L1190-L1193@5d3a4d33（纠正回路）; prompts/llm-wiki/README.md:L88-L92@5d3a4d33（引用存活与 removed_refs 规则）
+- Test: NONE（归因分析；未改产品代码）
+- Run: 2026-12-16 对 E-073 存档产物离线复算 + 源仓 5d3a4d33 行号逐一核对（git show）；未重跑 benchmark
+- Counter-evidence: (a) 候选字节未存档，"模型没写旧引用"与"渲染形式变化"未逐页区分，后者概率低但未排除；(b) 模型自行声明的 removed_refs 不移出 requiredSourceUrls（只剔请求级 changes.removed）是静态观察，未证明是 38 夜中的实际触发路径；(c) provenance 失败集中于基线较大的 2 个 history 与"页面越大越易丢引用"假设方向一致，但 4 history 不构成相关证明；(d) 网关失败的服务端根因（超时/排队/断连）不可区分；(e) 86 夜非全量 272 夜随机样本
+- Confidence: High（事件账本、机制链与"旧引用保存性失败"定性）/ Medium（模型 vs 产品严格性的权重切分与可推广性）
+- Status: VERIFIED（归因框架与账本）；PARTIAL（权重切分）
+- Implication: U10 闭合；08_findings F-3 限定与 U10 行同步更新。product 对照实验若要重跑，量化前置条件为：先解决 provenance 类（更强模型或放宽字面校验的分支），仅修网关不足以支撑全量臂；`isWikiQualityWarning` 把 missing_source_coverage 称为 quality warning 但校验实际全有全无，是产品侧现成的改造点，尽调措辞中可作为"校验语义与命名不一致"的观察项
 
 > **范围修正（2026-12-08，用户指示）**：调研目标限定为 Linger 仓内，引擎/PolyStrata 本体调研撤出。原 E-054（kit 包审计）、E-057（引擎上游仓审计）、E-062（PolyStrata 仓实证）、E-069（引擎二进制活验）四条已从本日志删除，编号保留空洞；依赖它们的结论在 08/09/05/07/00 中同步降级或标注范围外。
 >

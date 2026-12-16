@@ -1,6 +1,6 @@
-# 08 Findings — 尽调结论汇总 @045725d4（Day4+ 收尾，2026-12-07；2026-12-16 回写 amb120 全量 benchmark：F-2/F-3/U10）
+# 08 Findings — 尽调结论汇总 @045725d4（Day4+ 收尾，2026-12-07；2026-12-16 回写 amb120 全量 benchmark：F-2/F-3/U10，U10 归因闭合 E-074）
 
-格式：结论｜最强证据｜最强反例/限定｜置信度。证据 ID 指 research/evidence/EVIDENCE_LOG.md（现 69 条；原 E-054/E-057/E-062 引擎调研条目已按范围修正删除；voice 输入与 mobile 接入场景已按用户指示范围外），质疑指 research/05_challenge_log.md（C1~C25）。
+格式：结论｜最强证据｜最强反例/限定｜置信度。证据 ID 指 research/evidence/EVIDENCE_LOG.md（现 70 条；原 E-054/E-057/E-062 引擎调研条目已按范围修正删除；voice 输入与 mobile 接入场景已按用户指示范围外），质疑指 research/05_challenge_log.md（C1~C25）。
 
 ## 增量复核轮（@5d3a4d33，2026-12-07，E-046~E-052 / C20~C22）
 
@@ -35,7 +35,7 @@
 
 - 结论：validate7 smoke 上 `none` 14.3%、`search` 100%、`product` 3 轮均值 57.1%（单轮波动 28.5pp）；独立 judge 仅移动 4.8pp → 波动在答题层。amb120 全量 search×3 轮均值 **80.8%**（76.7/80.0/85.8，0 errors，E-072）——无 Wiki/Dailies/memory.md 的原始历史检索在全量上即达 80%+，足以否定"记忆架构是高分必要条件"的强归因；sub12 的 97.2%（E-061）显著高估全量，不可外推。但 product 全量臂在 nightly 准备阶段中止、未产生评分（Wiki 17 成/69 败，E-073），**记忆层边际贡献仍未测量**，"以分数论记忆"的叙事依旧不可归因。
 - 最强证据：H-6 + E-072/E-073 + research/07_bench/ 各 POC 与全量记录（原始 report/summary/manifest 留存）。
-- 反例/限定：全量 product 对照缺失，不能声称"边际贡献为零"；product 臂 69 个 Wiki 失败中 provenance 字面校验（38）与网关超时（30）占主体，是产品缺陷还是 qwen3.8-27b 能力/环境问题需逐页、逐请求区分（E-073）。
+- 反例/限定：全量 product 对照缺失，不能声称"边际贡献为零"；product 臂 69 个 Wiki 失败的归因已闭合（E-074）：55% provenance=模型丢旧引用为主+产品全有全无校验放大、43% 网关=环境、0% 新证据覆盖（`missing_new_source` 零出现）——仅修网关的重跑天花板 47/86 夜，同模型 product 全量不可行。
 - 置信度：High（归因方向"高分主体不在记忆层"已全量 VERIFIED）；记忆层边际贡献子结论仍 PARTIAL。
 
 ## B. 架构机制（Day4+ 新验证）
@@ -95,7 +95,7 @@
 | U7  | Memory 流水线半写/中断的恢复完备性                                                                                        | F-6, Q22     | **主路径闭合**：E-064 真库注入=完整回滚+重同步收敛；残余=session-fact/user-memory 事务未逐一注入、模型链中断未测（M→L） |
 | U8  | 密钥轮换是否存在仓外运维流程                                                                                              | F-8          | 运维面不在仓库                                                                                                          |
 | U9  | 团队规模/融资信号（原 Q20）                                                                                               | F-13         | git 证据作废，需外部信息                                                                                                |
-| U10 | product 全量臂 69 个 Wiki 失败的归因配比（provenance 字面校验 vs 网关超时 vs invalid JSON）                                | F-3, E-073   | 失败分类已入账，但未逐页/逐请求区分；决定 product 失败属产品缺陷、模型能力还是环境问题，进而决定对照实验是否值得重跑 |
+| U10 | ~~product 全量臂 69 个 Wiki 失败的归因配比~~ **已收敛（2026-12-16，E-074）**：30 网关=环境、38 provenance=模型保存性失败为主+产品严格性放大、1 invalid JSON=通道模糊；728 缺失全为旧引用丢失、新证据覆盖失败零出现。残余：候选字节未存档、模型/严格性权重切分 Medium | F-3, E-073/E-074 | 归因全文 research/07_bench/2026-12-16-u10-wiki-failure-attribution.md |
 
 ## E. 对竞品差距清单的含义
 
