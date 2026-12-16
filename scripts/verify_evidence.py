@@ -199,10 +199,18 @@ def main() -> int:
                 print(f"{entry_id} missing {field}")
                 problems += 1
 
-        if args.require_commit and not entry_commit:
-            print(f"{entry_id} missing entry @commit7 anchor (--require-commit)")
+        run_field = re.search(r"^- Run:\s*(.*)$", block, re.MULTILINE)
+        run_commit = None
+        if run_field:
+            run_anchor = re.search(r"\bcommit:\s*([0-9a-fA-F]{7,40})\b", run_field.group(1))
+            run_commit = run_anchor.group(1) if run_anchor else None
+        if args.require_commit and not entry_commit and not run_commit:
+            print(
+                f"{entry_id} missing @commit7 in heading or 'commit: <sha>' on Run field "
+                "(--require-commit)"
+            )
             problems += 1
-        if not entry_commit and "@" not in block:
+        if not entry_commit and "@" not in block and not run_commit:
             commit_warnings += 1
 
         for ref in REF_RE.finditer(block):
@@ -221,7 +229,10 @@ def main() -> int:
                 print(f"{entry_id} {error}: {path}")
                 problems += 1
                 continue
-            assert count is not None
+            if count is None:
+                print(f"{entry_id} unable to verify {path}")
+                problems += 1
+                continue
             if start < 1 or end < start or start > count or end > count:
                 print(
                     f"{entry_id} bad range {path}:L{start}-L{end} "

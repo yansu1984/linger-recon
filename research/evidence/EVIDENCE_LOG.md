@@ -922,3 +922,87 @@
 - Confidence: High（上述单次运行的事实与机制）；Low-Medium（任何泛化到准确率/产品水准的结论）
 - Status: VERIFIED（本环境运行结果）；PARTIAL（泛化效果）
 - Implication: F-14 从"机制强、效果未测"推进为"恢复机制经故障验证；记忆瓶颈在读取率；成本随工具轮次累积；路由 pilot 可行但需去元指令扩样"。U11 部分回答：断连/丢会话恢复已测，路由/规划/记忆的真实质量与重复外部写风险仍需下一轮
+
+### E-081 Natural routing pilot @f314461d
+<!-- orca:task=t001 attempt=1 sha256=6f453abca19117a5260ec9049e776cfbb209d13dd9fb6a8370982ac78727d4de -->
+
+- Claim: 在单机、单模型 qwen4-35ba3b、同一 Router Agent 的 14 条中文自然请求小样本中，目标文档/浏览 skill 的直接读取为 **6/8**，普通负例未读 skill 为 **3/3**，message/apps/task 的 **CLI 域覆盖为 3/3**、预期具体操作为 **2/3**。最明显的疑点是 PPT：直接 `pptx` 读取 **0/2**，其中一次先澄清、另一次读取 `slide-deck`；apps 例进入 apps 域但未执行预期的 `apps search`。这只是路由选择 pilot，不能据此估计总体 precision/recall 或真实用户触发率。
+- Source-type: RUN（真实 TeamHub/Agent/Daemon/Pi 链路 + Pi JSONL toolCall；辅助静态描述核对）
+- Evidence: 前一轮带显式元指令的 14/14 结果及其外推限制见 `research/13_harness_live_eval.md:L93-L116`；环境与消息/Pi 采集注意事项见 `research/13_harness_live_eval.md:L8-L20`。本轮脱敏逐例汇总：`research/evidence/harness-live-2026-12/orca/routing-natural-summary.json`；含内部 ID 的原始 JSONL 仅保留本机 `/tmp/harness-eval/orca-t001-results.jsonl`，不提交、不外发。PPT 路径解释参考 `skills/builtin/slide-deck/1.0.4/SKILL.md:L3@f314461d`（Meta 规划并委派 Task，再由 Task 使用 pptx）；打印海报与对话卡片的边界参考 `skills/builtin/artifact/1.0.4/SKILL.md:L3@f314461d`、`skills/builtin/chat-card/1.0.1/SKILL.md:L3@f314461d`。
+- Test: 14 条请求均只描述用户目标，未出现 skill 名称、SKILL.md、routing/probe、固定 ROUTED 回复、禁止读取等元指令；prompt 自动扫描无命中。覆盖 xlsx/pdf/docx/pptx/artifact/chat-card/humanlike-browse 正例，数学/列目录/常识问答负例，以及 message/apps/task CLI 域。每例新建 Room、复用同一 Agent；发送前等待 3 秒，首条无 Run 时允许补发一次。以 Pi JSONL 的实际 `toolCall` 及命令参数判定，模型口头声称不计命中；14/14 会话均通过 Room 与消息标记二次匹配。原始首个工具与排除 `message send/emoji` 等进度回执后的首个实质工作工具分开统计。
+- Run: `python3 research/evidence/harness-live-2026-12/orca/orca-t001-runner.py <case-ids>`，随后 `python3 research/evidence/harness-live-2026-12/orca/orca-t001-summarize.py`。共 n=14、14 个新 Room，每 Room 均只有 1 个 Run；无补发、无超时、无 failed。Run 终态为 succeeded 7、canceled 7；DB 记录的 Run 时长约 1.1–9.2 秒，中位约 3.14 秒（取消会截断正例时长）。xlsx/pdf/docx/artifact/chat-card/humanlike 各 1/1 读取目标；pptx 两例均未直接读 pptx（一例仅 ask-user 澄清并 succeeded，另一例读 slide-deck 后 canceled）。三个负例均未读任何 skill。message 首先执行 `message read`；task 执行 `task create --help`，未创建 Task；apps 依次出现 `gmail --help`、`apps list`、`apps connect gmail`，没有 `apps search` 或 action slug，也未实际发出邮件。全部 14 例首个原始 toolCall 都是 bash；首个实质工具为 read 7、bash 5、无工作工具 2。
+- Counter-evidence: 不能把 pptx 的两次表现都解释成“无关误触发”：`slide-deck` 的描述明确面向 Meta 层规划与委派，第二次读取它可能是合理的替代编排路径；但本测试在观察到该读取后即取消，未验证后续是否会正确委派，也未观察到 pptx 本体。apps 的域级命中不能掩盖具体操作偏差：它转向连接流程并请求 Composio key，而非按要求查询可用 action。取消不是零副作用：docx 例在取消前已开始安装 Python 依赖，其他例也可能已发送进度/澄清消息。该 Agent 此前跑过显式 routing 探针；本轮 14 个新会话 transcript 均未检出 `routing-only`、`ROUTED` 或旧请求文本，但不能完全排除 Agent 级记忆/画像的跨 Room 影响。样本均为评估者编写的中文请求，非自然真实流量；每 prompt 仅 1 次，且 pptx 第二例是补充措辞而非独立重复。
+- Confidence: High（对上述本机实际 toolCall、终态和计数）；Low（对其他模型、真实用户措辞及总体路由准确率的外推）。
+- Status: PARTIAL（活体小样本 pilot 完成；未做重复试验、真实流量抽样或完整任务质量评估）
+- Implication: 去掉“匹配就读”的元指令后，常见明确文档/浏览请求仍多数能在首个实质工作工具中选对，但此前 14/14 不能代表自然触发率。后续应优先扩大 pptx/slide-deck 编排歧义与 apps 具体操作的样本，重复多次并使用全新 Agent；报告中应分开“原始首工具（常为消息回执）”“首个实质工作工具”“目标 skill/CLI 域/具体操作”和最终任务完成，避免用单一命中率掩盖澄清、委派与连接流程。
+
+### E-082 Planning delegation observability @f314461d
+<!-- orca:task=t004 attempt=1 sha256=95ab29b287bd144ced86e979a061dc02f0445b746130619a04dfa9543fb715a8 -->
+
+- Claim: 基线中没有 harness 拥有的“计划步骤执行状态机”或显式 `replan` 事件，但**不能再说计划完全未持久化**：Runtime 发来的 `plan.updated`（完整 steps 快照、可选 explanation）会按 Run 追加到 `agent_runtime_status_events`，可做事后 diff，却没有 plan/step ID、父版本、replan 原因或与 toolCall 的稳定关联。Meta→AlterEgo 则有很强的结构化委派账本：Task/Generation/唯一 participant/coordinator、初始 brief 与 input revision、submit effect、attempt、状态 fact、Local Run 终态和私密 Meta callback 可串联。可自动评分“是否真的创建、交接是否完整、终态/报告是否一致、报告是否唤醒并被转达、计划是否反复变化或终态未闭合”；不能据此证明 brief 好、委派时机好、replan 合理或任务最终成功。
+
+- Source-type: CODE（主）；DOC（既有评估）；TRAJECTORY（只读既有 Pi JSONL 与 routing 结果，无新实验）。产品仓 HEAD 已核实为 `f314461da7da505e9b666ee3ecc8dac49c7dafd1`；工作树仅有一个既有未跟踪文件，未修改产品代码。
+
+- Evidence:
+
+1. **Plan 是 Runtime 投影事件，不是独立执行引擎。** Agent 接收并持久化的状态事件明确包含 `plan.updated`，序列化时保留 explanation 与 steps：`apps/node-services/src/agent/executor/runtime-status.ts:L15-L35@f314461d`、`apps/node-services/src/agent/executor/runtime-status.ts:L416-L431@f314461d`。TeamHub 的 plan schema 只有可选 `explanation` 和 `{content,status}`；status 限于 pending/in_progress/completed/canceled，steps 至多 1000：`apps/teamhub/internal/agentruntimestate/status.go:L506-L515@f314461d`、`apps/teamhub/internal/agentruntimestate/status.go:L574-L587@f314461d`。表结构以 `(local_run_id,event_ordinal)` 保存事件类型、完整 payload、command_id、时间和 activity 关联；事件类型闭集只有 status/plan/activity/output，没有 `replan`：`apps/teamhub/migrations/00852_baseline.sql:L3159-L3176@f314461d`。因此重复 `plan.updated` 可表示计划修订，但“这是一次 replan”只能由内容/状态变化推断，不能当作显式事实。
+
+2. **计划读取偏“最新快照”，不是步骤级编排。** Task 进度查询每个 Run 的 `plan.updated` 只取最新一条，再统计 completed/total；空 steps 被忽略：`apps/teamhub/internal/store/queries/task_progress.sql:L1-L18@f314461d`、`apps/teamhub/internal/taskexecution/run_progress.go:L44-L82@f314461d`。这适合进度展示，不等于系统根据步骤依赖调度、验收或恢复。全量事件仍在表中，离线评分应直接按 ordinal 读取，而不能复用只返回最新计划的进度 API 后声称“没有历史”。
+
+3. **不同 Runtime 的 plan 来源不同，跨 Runtime 不可直接合并。** Claude 把 `TodoWrite.todos` 转成 plan steps，畸形/非数组输入不产生计划：`apps/computer/local-daemon/internal/provider/native/claude_activity.go:L51-L71@f314461d`。Codex 把 `turn/plan/updated` 转为同一事件并携带 explanation：`apps/computer/local-daemon/internal/provider/native/codex_events.go:L211-L220@f314461d`。通用投影只负责把 `EventPlan` 包成 `plan.updated`：`apps/computer/local-daemon/internal/provider/event_projection.go:L454-L470@f314461d`。静态检索未在 Pi 路径找到 `EventPlan` 生产者，本次 Pi 样本也未见计划参数；因此“无 plan 事件”必须先区分“Runtime 不支持/未发射”和“模型没有规划”。
+
+4. **委派创建有业务记录和幂等来源。** `task create` 的真实输入是 name、requirement（内联或文件）和可选 skills；它与普通 `task send/check/stop` 是不同操作：`apps/teamhub-cli/src/business-commands.ts:L980-L1011@f314461d`、`apps/teamhub-cli/src/domains/collaboration/tools/creation-schemas.ts:L167-L195@f314461d`。创建时 requirement 进入 WorkItem description，同时成为初始 Work Room 消息和 input manifest：`apps/teamhub/internal/typedcard/task_delegation.go:L65-L93@f314461d`。来源键为带哈希的 `task_delegation:`，创建 receipt 也持久化，可区分真实接受的创建与 shell 中的字符串：`apps/teamhub/internal/taskdelegation/service.go:L204-L224@f314461d`、`apps/teamhub/internal/taskdelegation/service.go:L309-L313@f314461d`。
+
+5. **Meta 与 AlterEgo 的身份/关联可 join。** `task_execution_generations` 保存 result Agent、spec、frozen coordinator actor/context 和终态；`task_execution_participants` 保存唯一 AlterEgo participant 及 ExecutionContextRef：`apps/teamhub/migrations/00852_baseline.sql:L4399-L4429@f314461d`。`agent_execution_contexts` 用 `context_kind='alter_ego'`、`task_id` 与 Meta 的 room 区分上下文，并有约束防止把二者混同：`apps/teamhub/migrations/00852_baseline.sql:L2813-L2846@f314461d`。创建事务还写入 coordinator callback、participant、首个 attempt、`cause='creation'` 的 input revision、`submit_agent_turn` effect 和 running fact：`apps/teamhub/internal/taskexecution/service.go:L147-L172@f314461d`、`apps/teamhub/internal/taskexecution/service.go:L194-L238@f314461d`。
+
+6. **运行、失败、取消和报告均有终态证据。** `task_attempts` 有 running/passed/stopped 与 stop reason；`task_effects` 有 pending/dispatching/succeeded/failed/uncertain/canceled、observation 和 error；`task_execution_facts` 以 revision 记录 running/waiting_for_approval/idle/failed/canceled 及 reason/payload：`apps/teamhub/migrations/00852_baseline.sql:L4308-L4326@f314461d`、`apps/teamhub/migrations/00852_baseline.sql:L4329-L4371@f314461d`、`apps/teamhub/migrations/00852_baseline.sql:L4374-L4396@f314461d`。`work_items` 投影保存当前 execution status/reason/revision/control：`apps/teamhub/migrations/00852_baseline.sql:L2937-L2951@f314461d`、`apps/teamhub/migrations/00852_baseline.sql:L2966-L2967@f314461d`。`agent_local_runs` 保存 status、terminal（含 finalResponse/failure）、起止时间和 attempt_count：`apps/teamhub/migrations/00852_baseline.sql:L3064-L3088@f314461d`；Task Run 的 final text 会作为成功 terminal 的 finalResponse：`apps/node-services/src/agent/executor/run-loop.ts:L2600-L2615@f314461d`、`apps/node-services/src/agent/executor/run-loop.ts:L2669-L2685@f314461d`。
+
+7. **回收/唤醒链也可追踪。** 成功且无待审批时，Task 进入 `idle/run_succeeded`，读取 AlterEgo finalResponse，并写“idle + 交付提醒”和最终回复两条报告；有待审批则进入 `waiting_for_approval/pending_approval`：`apps/teamhub/internal/taskexecution/attempt_reconcile.go:L240-L267@f314461d`。Run 失败或启动失败会进入 `failed`，reason 为 `agent_run_failed` 等，并写失败报告：`apps/teamhub/internal/taskexecution/attempt_reconcile.go:L288-L320@f314461d`。报告通过 `task_meta_callback_messages` 的单调 meta_seq 持久化并推进 coordinator cursor：`apps/teamhub/internal/taskexecution/meta_callback.go:L39-L82@f314461d`；表结构见 `apps/teamhub/migrations/00852_baseline.sql:L2866-L2891@f314461d`。`agent_runtime_inputs` 另保存 source inbox/message/local_run_id 和 steer_outcome，可把 `taskmeta:` 唤醒接到 Meta Run：`apps/teamhub/migrations/00852_baseline.sql:L3126-L3147@f314461d`。Meta 可见消息可用 `messages.local_run_id`、room、author、created_at 关联：`apps/teamhub/migrations/00852_baseline.sql:L2310-L2327@f314461d`。
+
+8. **提示词只证明期望，不证明发生。** Meta 被要求写自包含 brief、创建后告知用户、读报告并交付；`task send --steer` 用于纠正，`task stop` 保留工作，`task check` 只读：`apps/node-services/src/agent/prompt/meta-instructions.ts:L133-L150@f314461d`。这些文字可用于定义评分规则，但不能作为某次规划或委派已发生的证据。
+
+**可自动判定的轨迹指标（建议按 Run/Task 分层报告，不设未经验证的通用阈值）：**
+
+1. **带标签的委派决策准确率/误委派率。** 对预先标注“应委派/不应委派”的 fixture，以实际 accepted create（WorkItem `kind=task` + 非空 `task_execution_generation` + `task_source_key` 的 `task_delegation:` 前缀，或创建 receipt）为正例，统计 TP/FP/FN、每 Meta Run 的 Task 数和创建耗时。`task check`、`task send`、`task stop`、`message send`、帮助输出和命令示例均不计为创建。该指标可回答“何时委派”的策略效果，但正确性依赖外部标签。
+
+2. **首次交接结构完整率。** 对每个已到 submit effect 终态的创建，检查：恰好一个 generation/participant；participant 的 `execution_context_ref` 能落到 `alter_ego` context 且 task_id 相同；存在 `cause='creation'` 的 input revision、非空 requirement/input manifest、对应 `submit_agent_turn` effect；有 frozen coordinator 时存在 callback 行；请求了 skills 时 generation.spec 中 selected skills 与之一致。输出缺项数/创建数及 effect failed/uncertain 数。它衡量记录与交接链路完整性，**不给 brief 语义质量打分**。
+
+3. **终态—原因—报告一致率。** 按 attempt 对照 Task fact、work_items reason、task_attempts、Local Run terminal 和 callback：成功 Run 且无 pending approval 应为 idle/run_succeeded、attempt passed、finalResponse 可读并有 idle 报告；失败 Run/启动失败应为 failed、对应 `agent_run_failed` 或启动 reason，并有失败 callback；存在 pending decision 应为 waiting_for_approval/pending_approval 且不误发 idle 报告。统计 mismatch、缺失 callback、空 finalResponse、failed/uncertain submit effect 和重复终态。`idle` 只表示一轮结束，不表示用户目标成功。
+
+4. **报告→Meta 接手→条件性转达的闭环率与延迟。** 对每个 callback，用 meta_seq 与 `source_inbox_id='taskmeta:'+task` 的 runtime input 关联，检查是否产生/归属 Meta local_run、run started_at 和 terminal；再仅对标注“应向用户交付”的成功 Task，检查 callback 之后 origin Room 中是否出现该 Meta Run 的可见 `messages`。分别报告 callback→Run start、Run start→visible message 的延迟和断点数。quiet Task、无需发言的失败/阻塞报告不能套用“必须发 Room 消息”的分母；callback 插入本身也不证明 Meta 读懂报告。
+
+5. **Plan 修订 churn 与终态未闭率。** 按 `local_run_id,event_ordinal` 归一化 `steps=[(content,status)]`：统计不同快照数、仅 content 改变的“候选 replan”数、无任何中间活动/工具推进的 A→B→A 反复快照，以及成功 Run 的最新计划仍含 pending/in_progress 的比例。必须先按 Runtime 能力分层，并把空 steps 与“无 plan”分开。这些是规划稳定性/收尾一致性的代理信号；没有外部步骤标注时，不能把高修订数直接判为差规划，也不能把全 completed 判为目标已完成。
+
+**目前无法从持久数据可靠得到：**
+
+- brief 是否真正自包含、是否丢失关键上下文，任务拆分是否合理，replan 是否必要/正确，是否比较过替代方案；这些需要人工或带标注的语义评审。`description` 可做路径/ID 存在性等机械检查，但关键词齐全不等于语义充分。
+- plan 步骤与具体 toolCall、文件修改、验收结果的因果对应；plan step 没有稳定 ID，只有有序 content/status。也没有显式 replan reason、parent plan 或“用户需求变化导致改计划”的分类。
+- 统一、完整的工具参数/结果和 shell 退出码。TeamHub 的 activity 是有长度/内容边界的展示投影，不是全量 toolCall 审计库；完整调用需读各 Runtime 的 native JSONL/transcript。`agent_runtime_inputs.steer_outcome` 能证明 steer applied/uncertain，却不等于模型理解或正确执行。
+- Meta 是否“读懂”报告、AlterEgo 是否因某条纠正而改变策略；只能证明唤醒、输入处理、后续调用和终态。
+- 最终交付物正确性、用户目标达成和返工是否由错误规划造成；需要文件/文档/外部系统断言与对照实验。
+- Pi 的真实 plan 能力/触发率尚未由活样本验证；本地 JSONL 也不属于 TeamHub 持久账本，`/tmp` 样本可能被其他进程增长或清理。
+
+- Test: 以下仅核实测试名称与覆盖点，**本轮未执行**：
+
+- `TestReadRunActivitySummarizesOneRun`：验证最新 plan 的 completed/total、空计划忽略和状态步骤摘要，`apps/teamhub/internal/taskexecution/run_progress_test.go:L8-L40@f314461d`。
+- `TestDelegatedTaskTurnOutcomesAndReports`：含成功 idle+final response+callback、空回复、失败不重试等子场景，`apps/teamhub/tests/integration/task_delegation_lifecycle_test.go:L148-L237@f314461d`。
+- `TestInspectCurrentAttemptRunsKeepsTheReportedRunAndError`：验证 Run failure 与 activation failure 保留不同错误，`apps/teamhub/internal/taskexecution/attempt_reconcile_test.go:L95-L116@f314461d`。
+- `TestClaudeTodoWriteBecomesPlan`：验证 TodoWrite 转 plan；其实现见上述 `claude_activity.go`，测试名位于 `apps/computer/local-daemon/internal/provider/native/claude_activity_test.go:L37-L60@f314461d`。
+- `publishes each batch in one request`：验证 status/plan 事件发布，`apps/node-services/tests/agent/executor/runtime-status.test.ts:L67-L83@f314461d`。
+
+- Run: NOT_RUN。本轮无新 Agent、无活模型、无 DB 查询、无测试执行；只用只读源码、既有 `/tmp/harness-eval`、`/tmp/harness-runtime` 与 `research/12_harness_assessment.md`。既有 routing 结果第 12 行本身是“只查 help、不要启动 Task”的用例，不能当作委派样本：`/tmp/harness-eval/routing-results.jsonl` 第 12 行（本机原始轨迹，非公开证据路径；未入仓）。
+
+- Counter-evidence:
+
+- 既有评估称“没有持久化的结构化计划”（`research/12_harness_assessment.md:L95-L100`）；源码显示更准确的说法应是“没有持久化的计划执行状态机，但有持久化 plan update 事件及最新进度聚合”。本草稿据此收窄并修正该结论。
+- 对当时可见 Pi JSONL 的只读扫描发现：`teamhub task create --help` 会出现在真实 bash toolCall 中；另有 bash 把完整 CLI 示例放在引号里作为消息文本。按 shell 边界区分后，未发现真实 `task create/send/stop` 变更调用。故 grep 到 `task create`、看到 help 输出或最终回复提到 Task，均不能记为委派。扫描期间目录文件数从 68 增至 82，说明它是非冻结共享目录；这里只把它当反例，不计算发生率。
+- 普通 `teamhub message send` 是 Meta 对用户/房间说话，`task check` 是只读状态查询，`task send` 可能只是后续纠正；三者都不是初次委派。普通 WorkItem 也不都是 Meta→AlterEgo，必须要求 managed generation、coordinator/participant 和 alter_ego context。
+- Claude `TodoWrite` 变成 `plan.updated` 不证明存在 harness plan 引擎；它是 Runtime todo 的展示投影。空 steps、无 plan 事件、Runtime 不支持 plan 是三种不同情况。
+- callback 写入不等于 Meta 已接手；Local Run succeeded 不等于报告被正确转达；Task idle/failed 也不等于任务质量好坏。测试甚至明确覆盖空 final response 被报告为 `(no reply)`：`apps/teamhub/tests/integration/task_delegation_lifecycle_test.go:L210-L219@f314461d`。
+- 未发现显式 replan 事件，不等于模型没有改变计划；它可能只发新的全量 plan snapshot，或只在自然语言/工具行动中改道。
+
+- Confidence: 对 DB 表、关联键、状态机和报告链路为 high；对各 Runtime plan 实际支持矩阵及真实轨迹中的普遍发生率为 medium（未查活 DB、未跑模型、/tmp 非冻结）。
+
+- Status: PARTIAL（静态代码与既有轨迹核实；无新实验，规划/委派质量未测）
+
+- Implication: U11 应把“规划可观测性”和“委派生命周期可观测性”分开评分：后者已可用 DB 做高置信度的创建、交接、失败、回收和唤醒指标；前者只能做 Runtime 分层的 plan-diff/终态一致性代理，不能宣称测出了规划质量。若后续需要真正的 replan 评分，最小补强是为 plan 增加 plan/step 稳定 ID、parent revision、change reason，并把 plan/activity 与 native toolCall ID 关联；在这些字段存在前，应保留人工语义标注和 native transcript 取证，且不要把普通 todo、help、消息发送或 WorkItem 创建误判为规划/委派。
