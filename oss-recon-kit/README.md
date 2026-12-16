@@ -5,10 +5,10 @@
 ## 目录
 
 - `.trae/rules/project_rules.md` 全局规则（证据纪律）
-- `.trae/skills/*/SKILL.md` 9 个 Skill（`recon-router` 为高阶入口，按任务类型路由）
+- `.trae/skills/*/SKILL.md` 10 个 Skill（`recon-router` 路由入口，`orca-loop` 自主并行研究循环）
 - `.trae/agents/*.md` Subagent 角色提示词（Trae 自定义智能体可粘贴；Cline 可作 subagent 任务）
 - `.clinerules/recon.md` Cline 版规则
-- `workflows/` Day1 / Day2-3 / Day4+ 三个工作流（可直接粘贴为 prompt）
+- `workflows/` Day1 / Day2-3 / Day4+ / Orca 四个工作流（可直接粘贴为 prompt）
 - `workflows/playbooks/` 5 个任务型 playbook（安全、可靠性、性能、契约、采用）
 - `scripts/` 自动化脚本（hotspot、依赖图、入口扫描、证据校验）
 - `templates/` evidence log、trace card、假设、report、retro 复盘模板
@@ -52,6 +52,25 @@ Day4+ → `hypothesis-bench` → `sensing-report`
 任务型深挖 → `workflows/playbooks/` 对应主题
 全程：`evidence-log`（规则强制）
 收尾：按 `templates/retro.md` 写复盘（见 workflows/day4plus.md）
+
+## 自主循环（Orca 模式）
+
+适合一组相互独立的待查问题，或用户要求“loop / 自主推进 / 少问”。它把问题拆成
+有界任务，2–3 个 worker 并行写各自草稿，协调者按完成事件验收并独占合并证据日志。
+
+```bash
+python3 scripts/orca.py init --goal "回答本轮问题树" --max-tasks 40 --max-minutes 120
+python3 scripts/orca.py add-batch /tmp/tasks.json
+python3 scripts/orca.py claim --worker worker-1
+python3 scripts/orca.py status
+python3 scripts/orca.py merge --require-commit
+```
+
+实际执行协议见 `.trae/skills/orca-loop/SKILL.md` 和 `workflows/orca.md`。状态默认在
+`research/orca/`，其中任务提示和原始草稿可能含本机路径，已由本地 `.gitignore` 排除；
+只有脱敏后的证据条目进入 `EVIDENCE_LOG.md`。脚本使用 Python 标准库和 Unix 文件锁，
+不调用模型、不启动 Agent；宿主的 subagent/后台通知能力负责实际执行。没有并行能力时
+可单 worker 顺序跑同一队列。
 
 ## 版本与许可
 
