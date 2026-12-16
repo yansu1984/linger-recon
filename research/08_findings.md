@@ -14,6 +14,7 @@
 - **F-13 强化**：历史从"压缩"升级为"可持续重写"——审计必须要求签名发布物/镜像快照（E-046）。
 - **新增面**：chrome-extension（接管真实 Chrome profile）+ relay（移动端 E2E 中继，Mobile App 本体不在仓内）——执行信任面与合规面扩大（E-052）；voice 输入与 mobile 接入两个场景已按用户指示移出尽调范围（2026-12-08），相关证据保留、待办关闭。
 - **F-12/模块化叙事降级**：重写线新根自始无跨 app import 的 eslint 拦截且无替代守卫——"禁止跨 apps/\* import"退化为约定级；历史重写伴随内容删减，两线非单调后继（E-053/C23）。
+- **上游追踪第 1 轮（2026-12-16，@f314461d，E-075~E-078）**：5d3a4d33 后 376 commits 未被重写；F-2（LoCoMo 95% 未动）/F-12（守卫未回归）保持；F-13 部分升级——正式 tag 序列 + SHA256SUMS + 签名 workflows + ed25519 kit manifest 契约已出现（实际签名验证未测）；chrome-extension 出现 CDP fail-closed 收紧实例（F-5 方向内）。协议与逐轮记录见 research/11_upstream_tracking.md。
 
 ## A. 核心叙事与真实性
 

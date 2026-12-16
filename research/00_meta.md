@@ -8,6 +8,13 @@ commit: 045725d4199947d61261d3175979dc0edd869087
 - 工作树已切至新线 `5d3a4d33`（branch upstream-1207, 2026-12-07）。E-001~E-045 全部锚定 `@045725d4` 保持有效（历史快照证据）；E-046 起锚定 `@5d3a4d33`。
 - 新线自 045725d4 内容差异：533 commits / 2634 文件（web 798、computer 498、teamhub 450、node-services 258、desktop 147、local-installation 101、contracts 55；新模块 apps/chrome-extension、apps/relay）。
 
+## 上游订阅式追踪 re-pin（2026-12-16）
+
+- Lane 决策（用户选定）：转入上游订阅式追踪，协议与轮次记录见 research/11_upstream_tracking.md。
+- 追踪锚：`origin/main@f314461d`（2026-12-16）；上一锚 5d3a4d33 仍是其祖先（E-075，E-046 后首次非重写前进）。
+- 本地工作树仍停在 6a5bb7c4（upstream-1207），追踪一律以 origin/main ref 为准，未切工作树；另有未跟踪文件 docker-compose.override.yml（本地开发残留，不入证据）。
+- 首轮证据：E-075~E-078；F-13 部分升级（正式 tag + SHA256SUMS + 签名 workflows + ed25519 kit manifest 契约），F-2/F-12 保持。
+
 ## 体量与语言分布（SOURCE=RUN, `git ls-files | wc -l` + `wc -l`）
 
 | 语言 | 文件数 | 行数    | 说明                                                   |

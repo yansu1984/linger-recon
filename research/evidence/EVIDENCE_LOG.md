@@ -850,3 +850,51 @@
 > **运行时修正（2026-12-08，用户指示）**：本机无 Claude Code/Codex 账户，claude/codex 运行时相关调研删除；run.start 活观察改走 pi runtime 对接本地 LLM 网关（127.0.0.1:30000/v1）。
 >
 > **场景范围修正（2026-12-08，用户指示）**：voice 输入场景与 mobile 接入场景移出尽调范围。已入账证据条目保留（mobile：E-052 relay 部分、E-067、E-070），但其未执行残余项（手机 App 实现审计、两端 Noise 交叉核验、活环境抓包）与 voice 输入相关待办（voice e2e 缺口、voice reconcile 例外）一律按范围外关闭，不再推进。
+
+### E-075 上游订阅追踪第 1 轮：5d3a4d33 为 origin/main@f314461d 祖先，376 新提交/9 天未被重写 @f314461d
+
+- Claim: E-046 之后上游首次以非重写方式前进；5d3a4d33..f314461d 共 376 commits（2026-12-08→12-16），≥12 作者（jeffrey 92、muterC 51 等，含外部贡献者），2146 文件 +298,724/−54,097 行，最大变更区为 computer/local-daemon 与 web
+- Source-type: RUN
+- Evidence: `git merge-base --is-ancestor 5d3a4d33 origin/main` → 真; `git rev-list --count` → 376; `git shortlog -sn`; `git diff --stat`（均在 linger 仓 origin remote 执行）; research/11_upstream_tracking.md 第 1 轮
+- Test: NONE
+- Run: 2026-12-16 `git fetch origin --prune` 后离线统计
+- Counter-evidence: 已检查 tag 与 workflows 无 force-push 痕迹；本地工作树停在 6a5bb7c4 未切新线，追踪以 origin/main ref 为准；作者名与真实贡献者身份未核（邮箱域可查但未做）
+- Confidence: High
+- Status: VERIFIED
+- Implication: 追踪协议（11_upstream_tracking.md）的"重写检测"步骤本轮通过；F-13 的"历史可持续重写"警示不能撤销但获得一个干净演进窗口样本
+
+### E-076 发布工程与仓外供应链契约成型：正式 tag 序列 + SHA256SUMS + 签名 workflows + ed25519 kit manifest @f314461d
+
+- Claim: 上游出现 desktop-v0.1.7~v0.2.4 / app-v0.2.5 / channel-stable / native-deps tag；README 要求下载对照 SHA256SUMS.txt；新增 app-release/desktop-release/sign-macos-native-archives/v2-signed-test-pack workflows；localmodels manifest fixture 含 keyId(test-ed25519-*)、sourceCommit、逐 kit sha256/manifestSha256，release notes 自述 "Added independent kit verification support"；desktop-v0.2.2 tag 即 localmodels pin bump 至 0.1.0.dev113
+- Source-type: RUN+CODE
+- Evidence: `git tag --sort=-creatordate`（15+ tag）; README.md:L205-L215@f314461d（SHA256SUMS 段）; .github/workflows/@f314461d（ls-tree）; contracts/fixtures/localmodels-manifest-vectors.json@f314461d（manifest 向量）; tag desktop-v0.2.2 subject
+- Test: NONE
+- Run: 2026-12-16 只读核查
+- Counter-evidence: 已搜索签名实现——workflow 存在但未实测签名产物验证链路；fixture 为测试向量非真实 manifest；SHA256SUMS.txt 是否随每个 release 真实发布未验证 → 机制 PARTIAL
+- Confidence: High（机制在仓内存在）/ Medium（实际发布物签名行为）
+- Status: PARTIAL
+- Implication: F-13 质询"审计必须要求签名发布物"从缺失转为已建机制待验证；F-1 供应链叙事更新——仓外钉死包开始长出签名/校验契约，但引擎执行仍在仓外
+
+### E-077 声明面保持：LoCoMo 95% alt 逐字未动、无新方法论披露；README 视频 churn 为表面 revert @f314461d
+
+- Claim: README.md:L130@f314461d 的 LoCoMo 95% 对比 alt text 与 5d3a4d33 逐字一致（11 家产品数字未变）；README 实质增量仅 linux.do badge 与 Windows 免 WSL 说明；hero 视频由外部贡献者 59bbb544 更换后维护者 jeffrey 次日 a59e3b36 revert 恢复
+- Source-type: RUN+CODE
+- Evidence: `git diff 5d3a4d33..origin/main -- README.md`; `git show origin/main:README.md | grep -in locomo`; `git show --stat 59bbb544 a59e3b36`
+- Test: NONE
+- Run: 2026-12-16 只读核查
+- Counter-evidence: 已搜索 docs/ 与 changelog 是否有新方法论披露——未发现；revert 波及面仅 README+NOTICE 素材行，非声明数字
+- Confidence: High
+- Status: VERIFIED
+- Implication: F-2 保持；revert 模式第 3 例但性质为表面素材管理，与 E-014 营销对比 revert 不同类，不升级 F-2
+
+### E-078 chrome-extension CDP fail-closed 收紧；eslint 引用不存在的 apps/mobile；跨 app 守卫未回归 @f314461d
+
+- Claim: 65c676b1 为 chrome-extension 加 fail-closed Target.* CDP allowlist 与 flattened auto-attach 收敛（cdp-policy.ts + 127 行新测试）；eslint.config.mjs typedFiles 已列入 mobile/chrome-extension 但 `git ls-tree origin/main apps/` 无 mobile 目录；eslint 仍无跨 apps/* import 守卫
+- Source-type: RUN+CODE
+- Evidence: `git show --stat 65c676b1`; apps/chrome-extension/src/cdp-policy.ts@f314461d; eslint.config.mjs:L8@f314461d; `git ls-tree --name-only origin/main apps/`
+- Test: apps/chrome-extension/tests/cdp-policy.test.ts、connection-broker.test.ts（仓内新增，未跑）
+- Run: NOT_RUN（未在产品仓执行测试）
+- Counter-evidence: 已搜索 no-restricted-imports——无命中；apps/mobile 可能位于未公开仓或后续 PR，"引用超前"是观察非断言
+- Confidence: High（机制与目录事实）
+- Status: VERIFIED
+- Implication: F-5 方向不变但出现执行信任面收紧实例（chrome-extension）；F-12 保持（守卫未回归）；"配置引用不存在的 apps/mobile"登记为新面观察，mobile 本体归属成为下轮候选问题
