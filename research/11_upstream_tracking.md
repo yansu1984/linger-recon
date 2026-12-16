@@ -69,3 +69,9 @@
 - 重写检测通过（f314461d 仍是 origin/main 祖先）；`f314461d..origin/main` = **0 commits**，无新 tag。同日不重复统计声明面/revert。
 - 经用户指定，本轮转入 **harness engineering 深潜**（记忆、tool/skill 路由、规划、工具调用与执行反馈），结论见 research/12_harness_assessment.md 与 E-079；08_findings 新增 F-14/U11。
 - 下轮若上游仍无增量，优先从 12 号文 §7 的"路由评测集/多步任务轨迹"方向继续，或回到第 1 轮登记的 web-access/发布签名面。
+
+### 第 3 轮（2026-12-17）：活体 harness 实验（非上游增量）
+
+- 检查时 origin/main 仍为 f314461d，无新提交；按用户指定执行 12 号文 §7 的第 2、3、1 项。
+- 产出 research/13_harness_live_eval.md、E-080 与 `research/evidence/harness-live-2026-12/`（脱敏轨迹+可复现驱动）；F-14/U11 已回写。
+- 上游锚点不变；下轮先 fetch 检测新提交，再决定继续路由扩样还是回到 web-access/签名面。

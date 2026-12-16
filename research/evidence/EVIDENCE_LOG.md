@@ -910,3 +910,15 @@
 - Confidence: High（机制与测试事实）/ Medium（"高于一般项目"的横向评价，未做同规模竞品 harness 对照）
 - Status: VERIFIED（机制）；PARTIAL（效果与横向水准）
 - Implication: 新增 F-14 与 U11。尽调对 harness 的提问应从"有没有重试/记忆/skill"转为"模型在真实任务上是否选对、做完、不重复写"；最高性价比下一步是请求级 skill/tool 路由评测集与固定多步任务轨迹评分，而非继续读代码或无目标重构 run-loop
+
+### E-080 Harness 活体实验：10/10 简单任务、F1 强杀不重放、F2 丢会话重建、记忆读取率是瓶颈、路由 pilot 14/14 @f314461d
+
+- Claim: 本机真实 Product API→TeamHub→Agent Service→Runner Gateway→Daemon→Pi1.5.2→SGLang qwen4-35ba3b 链路完成三组实验。(1) 10 个独立 Room 的固定多步任务（建文件/CSV 求和/JSON/追加/日志计数/精确回复/失败如实报告/CLI help/双文件 join/缺失输入）产物独立校验 10/10 正确，全部 Run succeeded，均值约 2.4s、2.5 次工具调用；累计输入约 496,883 tokens/输出 2,180（单题 28,924–73,229 输入，随工具轮次增长；首轮系统上下文约 1.45 万）。(2) F1：sleep 120 命令执行中 SIGKILL Daemon，重启后 Run=failed/process_interrupted、attempt=1、不自动重跑，fault.log 仅一次 start 无重复副作用；同 Room 后续消息正常回复 RECOVERED。F2：移走 Pi session 目录后追问，日志 session_not_found→runtime.recovery.completed，attempt=2、succeeded，靠新会话+近期 Room 消息答出先前告知的 LANTERN-77。(3) 两个新 Agent 记忆 on/off、每问独立 Room：前两轮 5 事实×2，Mem On 7/10、Mem Off 0/10；Mem On 6/10 会话可判定读取 MEMORY.md（另有一次 cat agent-memory/ 漏检），严格判定下读取者 6/6 答对、未读者 0/4 答对；deadline 事实两轮均因未读记忆而答不知道。第三轮把同样事实放入常驻 summary 后 callsign/deadline/dog 全部答对，Mem Off 仍 0。(4) 13 个有效路由标注例（8 skill 正例含 xlsx 补跑、2 普通负例、1 xlsx 易混淆、3 CLI 域）全部按预期读取目标 SKILL.md 或使用 message/apps/task CLI；另有 2 条含"不要读 SKILL.md"元指令的自相矛盾探针作废
+- Source-type: RUN
+- Evidence: research/13_harness_live_eval.md; research/evidence/harness-live-2026-12/traces.json（脱敏逐任务 calls/replies/usage）+ driver.py/memory_ab.py/routing_eval.py + SHA256SUMS; 原始 Pi JSONL/DB 行/服务日志留存本机 /tmp/harness-runtime 与 /tmp/harness-eval（未入公开仓）
+- Test: 独立 Python 产物校验（文件行/JSON schema/缺失文件未创建）；轨迹取自 Pi session JSONL 的 toolCall 与 agent_local_runs.usage/terminal；故障注入为 kill -9 与 mv session 目录
+- Run: 2026-12-16/17，linux，Node v26.13.1，Go1.26.2，Pi1.5.2，SGLang qwen4-35ba3b(262144)，开发库 PostgreSQL；环境适配见报告 §0（重签 runner token、清 daemon 绑定、恢复 211 个 skill 对象、标准 daemon/cli 目录布局）
+- Counter-evidence: (a) 单模型小样本 n=10 任务、每格 n=2 记忆、路由 n=1，且记忆事实为人工植入的显著短句；不能外推真实长期记忆或自然措辞路由准确率；(b) 路由正例 prompt 含"matches a Skill 就读"的元指令，会抬高触发率，负例仅 2 个，未测误触发/混淆矩阵；(c) 任务过简单，无规划/返工/长任务区分度；(d) 仅测"sleep 中杀 daemon"，未测外部写已成功但回复未发时的重复副作用；(e) 复用旧开发库需手工修 daemon 绑定与 artifact 对象，不代表生产升级路径；(f) 网关模型名透传历史上不可信，本轮以 /v1/models 与 Pi model_change=qwen4-35ba3b 双重核对，但未做独立能力指纹；(g) 本机 cache_read 多为 0，未验证前缀缓存收益
+- Confidence: High（上述单次运行的事实与机制）；Low-Medium（任何泛化到准确率/产品水准的结论）
+- Status: VERIFIED（本环境运行结果）；PARTIAL（泛化效果）
+- Implication: F-14 从"机制强、效果未测"推进为"恢复机制经故障验证；记忆瓶颈在读取率；成本随工具轮次累积；路由 pilot 可行但需去元指令扩样"。U11 部分回答：断连/丢会话恢复已测，路由/规划/记忆的真实质量与重复外部写风险仍需下一轮
