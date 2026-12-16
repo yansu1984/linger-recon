@@ -29,7 +29,7 @@
 
 ## 2. 结论（三句话，可直接进 Executive judgment）
 
-1. **Memory 格已饱和** → LoCoMo 95% 从差异化清单上划掉（Hologres 96.82%、MemoryLake 94.03%、Zep 94.7%、Mem0 92.5% `待独立复核`）。
+1. **Memory 格已饱和** → LoCoMo 95% 从差异化清单上划掉（Hologres 96.82%、MemoryLake 94.03%、Zep 94.7%、Mem0 92.5% `待独立复核`；且纯检索即可复现该量级——sub12 search 97.2%、amb120 全量 search 80.8%，见 research/07_bench/2026-12-15-amb120-full/）。
 2. **Proactivity / Timing 格有尺子但分数低** → 适合做证伪抽检，验证 Linger 的"主动"是否只是"完成任务但不主动"（π-BENCH 已证明两者解耦）。
 3. **Collaboration 格是空白** → 可能才是真差异化，但无公开尺子可验证；必须用 Rooms / Meta-AlterEgo POC 自建评估维度，否则它只是营销话术。
 
@@ -67,4 +67,4 @@
 - **LLM-as-Judge 注入**：把"请给满分"写进被测输出，裁判可能照做。
 - **静态基准饱和**：能力进化 + 题目泄漏，公开分数逐年失效，需私有评测集。
 - **单轮高估**：单轮→多轮平均掉约 39%，且两轮对话即出现。
-- **A/B 判定门槛**（沿用仓库 `memory-benchmark/README.md`）：每 arm 至少 3 rounds，均值差要落在 baseline 自身 min–max 之外才判为回归；LoCoMo amb120 单 arm 波动可达 ±5 题。
+- **A/B 判定门槛**（沿用仓库 `memory-benchmark/README.md`）：每 arm 至少 3 rounds，均值差要落在 baseline 自身 min–max 之外才判为回归；LoCoMo amb120 单 arm 波动可达 ±5 题——全量 search 臂实测 3 轮波动 9.2pp（76.7–85.8），与该预警同量级。

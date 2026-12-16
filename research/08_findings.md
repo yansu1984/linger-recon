@@ -1,6 +1,6 @@
-# 08 Findings — 尽调结论汇总 @045725d4（Day4+ 收尾，2026-12-07）
+# 08 Findings — 尽调结论汇总 @045725d4（Day4+ 收尾，2026-12-07；2026-12-16 回写 amb120 全量 benchmark：F-2/F-3/U10）
 
-格式：结论｜最强证据｜最强反例/限定｜置信度。证据 ID 指 research/evidence/EVIDENCE_LOG.md（现 67 条；原 E-054/E-057/E-062 引擎调研条目已按范围修正删除；voice 输入与 mobile 接入场景已按用户指示范围外），质疑指 research/05_challenge_log.md（C1~C25）。
+格式：结论｜最强证据｜最强反例/限定｜置信度。证据 ID 指 research/evidence/EVIDENCE_LOG.md（现 69 条；原 E-054/E-057/E-062 引擎调研条目已按范围修正删除；voice 输入与 mobile 接入场景已按用户指示范围外），质疑指 research/05_challenge_log.md（C1~C25）。
 
 ## 增量复核轮（@5d3a4d33，2026-12-07，E-046~E-052 / C20~C22）
 
@@ -28,15 +28,15 @@
 
 - 结论：README LoCoMo 95% 只存在于营销图层（webp alt text），配置元数据为零，且唯一的方法论披露 commit 被 revert（保留数字、撤掉"配置不可比"声明）；本地推理多数档位自标 (estimate)；architecture.md 称 Daemon 事件账本为 SQLite，实为内存 MemoryLedger。
 - 最强证据：E-014 + bench 考古（research/07_bench/2026-12-03-why-readme-claims-95.md，五个 commit 动作序列 git 可复核）；E-029/C9（文档失信点二）；C8（文档失信点一）。
-- 反例/限定：不能断言 95% 造假——同类数字在行业天花板带，POC-0 显示该题集纯检索即满分（分数不来自记忆层，归因错而非数值假）；证据等级是 UNVERIFIED 不是 FALSE。
+- 反例/限定：不能断言 95% 造假——同类数字在行业天花板带，纯检索即可复现该量级（sub12 search 97.2%、amb120 全量 search 80.8%，E-061/E-072；分数不来自记忆层，归因错而非数值假）；证据等级是 UNVERIFIED 不是 FALSE。
 - 置信度：High。
 
 **F-3 记忆能力不构成可宣称的差异化。**
 
-- 结论：validate7 smoke 上 `none` 14.3%、`search` 100%、`product` 3 轮均值 57.1%（单轮波动 28.5pp）；独立 judge 仅移动 4.8pp → 波动在答题层。amb120×3 轮未跑完，不足以证伪 95%，但足以判定"以分数论记忆"的叙事不可归因。
-- 最强证据：H-6 + research/07_bench/ 三份 POC 记录（原始 report/summary/manifest 留存）。
-- 反例/限定：样本仅 7 题 1-3 轮；product 臂受 nightly 环境中断未完成。
-- 置信度：Medium（PARTIAL）。
+- 结论：validate7 smoke 上 `none` 14.3%、`search` 100%、`product` 3 轮均值 57.1%（单轮波动 28.5pp）；独立 judge 仅移动 4.8pp → 波动在答题层。amb120 全量 search×3 轮均值 **80.8%**（76.7/80.0/85.8，0 errors，E-072）——无 Wiki/Dailies/memory.md 的原始历史检索在全量上即达 80%+，足以否定"记忆架构是高分必要条件"的强归因；sub12 的 97.2%（E-061）显著高估全量，不可外推。但 product 全量臂在 nightly 准备阶段中止、未产生评分（Wiki 17 成/69 败，E-073），**记忆层边际贡献仍未测量**，"以分数论记忆"的叙事依旧不可归因。
+- 最强证据：H-6 + E-072/E-073 + research/07_bench/ 各 POC 与全量记录（原始 report/summary/manifest 留存）。
+- 反例/限定：全量 product 对照缺失，不能声称"边际贡献为零"；product 臂 69 个 Wiki 失败中 provenance 字面校验（38）与网关超时（30）占主体，是产品缺陷还是 qwen3.8-27b 能力/环境问题需逐页、逐请求区分（E-073）。
+- 置信度：High（归因方向"高分主体不在记忆层"已全量 VERIFIED）；记忆层边际贡献子结论仍 PARTIAL。
 
 ## B. 架构机制（Day4+ 新验证）
 
@@ -95,6 +95,7 @@
 | U7  | Memory 流水线半写/中断的恢复完备性                                                                                        | F-6, Q22     | **主路径闭合**：E-064 真库注入=完整回滚+重同步收敛；残余=session-fact/user-memory 事务未逐一注入、模型链中断未测（M→L） |
 | U8  | 密钥轮换是否存在仓外运维流程                                                                                              | F-8          | 运维面不在仓库                                                                                                          |
 | U9  | 团队规模/融资信号（原 Q20）                                                                                               | F-13         | git 证据作废，需外部信息                                                                                                |
+| U10 | product 全量臂 69 个 Wiki 失败的归因配比（provenance 字面校验 vs 网关超时 vs invalid JSON）                                | F-3, E-073   | 失败分类已入账，但未逐页/逐请求区分；决定 product 失败属产品缺陷、模型能力还是环境问题，进而决定对照实验是否值得重跑 |
 
 ## E. 对竞品差距清单的含义
 
