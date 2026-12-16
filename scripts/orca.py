@@ -375,11 +375,14 @@ def add_tasks(orca: Orca, specs: list[dict[str, Any]]) -> list[str]:
 def add_tasks_locked(orca: Orca, specs: list[dict[str, Any]]) -> list[str]:
     added = []
     run = orca.require_run()
-    for raw in specs:
-        task = normalize_spec(raw)
+    normalized = [normalize_spec(raw) for raw in specs]
+    first_number = int(run["next_task"])
+    if first_number + len(normalized) - 1 > int(run.get("max_tasks", 60)):
+        raise SystemExit(
+            f"task budget reached ({run['max_tasks']}); batch would exceed it; no tasks added"
+        )
+    for task in normalized:
         number = int(run["next_task"])
-        if number > int(run.get("max_tasks", 60)):
-            raise SystemExit(f"task budget reached ({run['max_tasks']}); no new task added")
         task_id = f"t{number:03d}"
         task["id"] = task_id
         task["attempts"] = 0
@@ -412,7 +415,7 @@ def cmd_add_batch(orca: Orca, args: argparse.Namespace) -> int:
     return 0
 
 
-def claim_one(orca: Orca, worker: str) -> tuple[dict[str, Any] | None, str]:
+def claim_one(orca: Orca, worker: str, requested_task: str | None = None) -> tuple[dict[str, Any] | None, str]:
     with lock_file(orca.state / ".queue.lock"):
         run = orca.require_run()
         okay, reason = orca.budget_left(run)
@@ -420,6 +423,8 @@ def claim_one(orca: Orca, worker: str) -> tuple[dict[str, Any] | None, str]:
             return None, reason
         for task in orca.all_tasks():
             task_id = task["id"]
+            if requested_task and task_id != requested_task:
+                continue
             if orca.result(task_id) or orca.is_claimed(task_id):
                 continue
             if not orca.dependencies_met(task):
@@ -452,14 +457,14 @@ def claim_one(orca: Orca, worker: str) -> tuple[dict[str, Any] | None, str]:
 
 
 def cmd_claim(orca: Orca, args: argparse.Namespace) -> int:
-    task, reason = claim_one(orca, args.worker)
+    task, reason = claim_one(orca, args.worker, args.task)
     if task is None and args.wait:
         after = orca.next_cursor()
         deadline = time.monotonic() + args.timeout
         while task is None and time.monotonic() < deadline:
             orca.wait_for_events(after, min(deadline - time.monotonic(), 60.0))
             after = orca.next_cursor()
-            task, reason = claim_one(orca, args.worker)
+            task, reason = claim_one(orca, args.worker, args.task)
     if task is None:
         print(json.dumps({"claimed": False, "reason": reason, "counts": orca.counts()}))
         return 3 if reason == "no eligible task" else 4
@@ -792,7 +797,15 @@ def cmd_followups(orca: Orca, args: argparse.Namespace) -> int:
 
 def cmd_stop_resume(orca: Orca, args: argparse.Namespace) -> int:
     run = orca.require_run()
-    run["status"] = "active" if args.command == "resume" else "stopped"
+    if args.command == "resume":
+        stopped_at = run.get("stopped_epoch")
+        if stopped_at:
+            run["started_epoch"] = time.time() - max(0.0, stopped_at - run["started_epoch"])
+            run.pop("stopped_epoch", None)
+        run["status"] = "active"
+    else:
+        run["status"] = "stopped"
+        run["stopped_epoch"] = time.time()
     orca.save_run(run)
     orca.emit(f"run.{run['status']}")
     print(run["status"])
@@ -829,6 +842,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("claim")
     p.add_argument("--worker", required=True)
+    p.add_argument("--task", help="claim a specific task id")
     p.add_argument("--wait", action="store_true")
     p.add_argument("--timeout", type=float, default=600)
     p.set_defaults(func=cmd_claim)
