@@ -129,4 +129,4 @@
 1. **路由集去元指令 + 扩样**：100–200 条自然请求，覆盖 20 个 skill 与 CLI/apps/task 域，每例 3 次，报告 per-skill precision/recall、混淆矩阵、首次工具选择分布；换一个更强模型做对照（先解决网关模型透传可信度）。
 2. **记忆读取率专项**：真实长期记忆（自动提取而非人工植入）下，统计 `<summary>` 为空/为索引/含事实三档的读取率与答对率；验证"问题类型"是否系统性地把模型引向 knowledge 而绕过 agent-memory。
 3. **成本/缓存**：固定 10 题在开启前缀缓存的网关/云端模型上重跑，记录 cache_read、每轮输入与 wall time；本地需在无其他流量下采集本批前后 SGLang counter 或逐请求 cached_tokens，才能计算本批命中率。评估云端费用必须用 `uncached input + cache_read + cache_write + output`，不能把 Pi 的 0 缓存上报或 SGLang 全局 gauge 当作本批结果（E-083）。
-4. **恢复矩阵扩展**：Daemon kill 发生在"外部写已成功、回复未发送"之后（而非 sleep 中），验证是否会重复外部副作用；以及 TeamHub/Agent Service 重启、gateway 断连而非 daemon 死亡的场景。
+4. **恢复矩阵扩展**：E-084 已验证“shell 追加成功、回复未发、Daemon 被杀”时不自动重跑、无重复追加（n=1）；下一步应直接测 **TeamHub/外部 API 已提交但 HTTP 响应或工具结果丢失**的窗口，使用已知 `--operation-id` 并核对服务端重放记录与外部计数，不能把 shell 结论外推为业务写 exactly-once。另测 TeamHub/Agent Service 重启、gateway 断连而非 daemon 死亡。
