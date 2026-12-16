@@ -1,0 +1,1164 @@
+{
+  "schema": "orca-t003-context-v1",
+  "revision": "f314461d",
+  "generated_at_utc": "2026-12-16T17:13:18.021891+00:00",
+  "source_files": {
+    "results": "/tmp/harness-eval/results.jsonl",
+    "pi_sessions": "only session paths named by those ten result rows; no other sessions included",
+    "evidence_summary": "/tmp/harness-eval/evidence-summary.json (checked but not used for totals)"
+  },
+  "privacy": "Task labels, event line numbers and numeric usage only. Room/message/run/session IDs, actor data, prompts, tool arguments and absolute session paths omitted.",
+  "definitions": {
+    "assistant_call": "one role=assistant Pi message with usage; model rounds = calls, not user turns or tool-result count",
+    "input": "Pi per-call uncached input tokens; code says full prompt length = input + cache_read + cache_write at pi_kv_telemetry.go:272-277",
+    "input_sum": "sum of per-call input across the task; equals run.usage entry input; NOT last.input and NOT a conversation-size gauge",
+    "last_input": "input on only the final assistant call; evidence-summary task usage.input corresponds to this final-call value",
+    "output_sum": "sum of per-call output; equals run.usage output",
+    "cache_hit_ratio_pi": "cache_read_sum / (input_sum + cache_read_sum + cache_write_sum), using Pi semantics",
+    "missing_fields": "No missing input/output/cacheRead/cacheWrite/reasoning fields among the 34 calls. SGLang per-request cached tokens and per-task server-side hits are NOT_MEASURED because no request-scoped server trace/baseline was retained."
+  },
+  "summary": {
+    "task_count": 10,
+    "model": "localmodels-byok/qwen4-35ba3b",
+    "call_count": 34,
+    "tool_call_count": 25,
+    "tool_result_message_count": 25,
+    "attempt_count_sum": 10,
+    "all_runs_succeeded": true,
+    "compaction_count_sum": 0,
+    "first_input_sum_across_tasks": 144491,
+    "last_input_sum_across_tasks": 147705,
+    "input_sum": 496883,
+    "output_sum": 2180,
+    "reasoning_sum": 193,
+    "cache_read_sum": 0,
+    "cache_write_sum": 0,
+    "prompt_tokens_pi_semantics_sum": 496883,
+    "pi_cache_hit_ratio": 0.0,
+    "input_sum_divided_by_first_input_sum": 3.438850862683489,
+    "input_sum_divided_by_last_input_sum": 3.36402288345012,
+    "first_input_range": [
+      14402,
+      14493
+    ],
+    "last_input_range": [
+      14522,
+      14993
+    ],
+    "first_to_last_growth_range": [
+      120,
+      518
+    ],
+    "adjacent_input_delta_distribution": {
+      "n": 24,
+      "sum": 3214,
+      "mean": 133.91666666666666,
+      "median": 126.5,
+      "min": 57,
+      "max": 194
+    },
+    "per_task_input_sum_range": [
+      28924,
+      73229
+    ],
+    "duration_s_sum": 23.382952,
+    "note": "First-call input ~14.4K includes system/preamble, skill index, tools, user task and history; it is not system-prompt-only tokens. Last input ~14.5-15.0K is the final request prompt, not cumulative input.",
+    "tool_name_counts": {
+      "bash": 21,
+      "read": 2,
+      "write": 2
+    },
+    "daemon_kv_telemetry": {
+      "events": 34,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "note": "runner-diagnostics.log for the ten named session homes; all observed kv_hit_ratio=0 and prompt_tokens equal Pi input."
+    }
+  },
+  "cross_task_system_sections": {
+    "method": "Length and SHA-256 compared; then room/message/actor/agent IDs, long hex and /tmp runtime paths normalized for a diagnostic check. No prompt text retained.",
+    "preamble_chars_each_task": 48713,
+    "skills_chars_each_task": 7941,
+    "cwd_chars_each_task": 99,
+    "tools_added_count_each_task": 7,
+    "raw_common_prefix_chars": {
+      "preamble": 44268,
+      "skills": 1348,
+      "cwd": 50
+    },
+    "normalized_unique_section_hashes": 1,
+    "interpretation": "Same lengths and normalized content, but raw IDs/paths differ. Do not claim byte-identical full system prompts across all ten Rooms; static-prefix design is only an opportunity for reuse."
+  },
+  "sglang_global_metrics": {
+    "prompt_tokens_histogram_sum": 23837863.0,
+    "uncached_prompt_tokens_histogram_sum": 1962663.0,
+    "cache_hit_rate_gauge": 0.9242462629845453,
+    "prompt_tokens_total_streaming": 23837831.0,
+    "cached_tokens_total_device": 21875200.0,
+    "cached_plus_uncached_histogram_sum": 23837863.0,
+    "histogram_closure_difference": 0.0,
+    "aggregate_cached_fraction_of_prompt_histogram": 0.9176661515338015,
+    "aggregate_uncached_fraction_of_prompt_histogram": 0.0823338484661985,
+    "server_version": "1.0.1.dev1949+g349b33f8e",
+    "context_length": 262144,
+    "disable_radix_cache": false,
+    "enable_cache_report": false,
+    "page_size": 64,
+    "chunked_prefill_size": 8192,
+    "scope": "ALL_SGLANG_TRAFFIC_SINCE_SERVER_START_NOT_THESE_10_TASKS; scraped after the runs, so later traffic may be included",
+    "observations_during_analysis": [
+      {
+        "sequence": 1,
+        "cache_hit_rate_gauge": 0.14167127836192583,
+        "prompt_tokens_histogram_sum": 23168316.0,
+        "uncached_prompt_tokens_histogram_sum": 1860540.0,
+        "cached_tokens_total_device": 21307776.0,
+        "prompt_tokens_histogram_count": 666.0,
+        "closure_difference": 0.0
+      },
+      {
+        "sequence": 2,
+        "cache_hit_rate_gauge": 0.9242462629845453,
+        "prompt_tokens_histogram_sum": 23837863.0,
+        "uncached_prompt_tokens_histogram_sum": 1962663.0,
+        "cached_tokens_total_device": 21875200.0,
+        "closure_difference": 0.0
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "task_index": 1,
+      "task_label": "t01",
+      "result_jsonl_line": 1,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 1.78367,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 3,
+      "tool_call_count": 2,
+      "tool_result_message_count": 2,
+      "first_input": 14443,
+      "last_input": 14663,
+      "first_to_last_input_growth": 220,
+      "adjacent_input_deltas": [
+        97,
+        123
+      ],
+      "input_sum": 43646,
+      "output_sum": 148,
+      "reasoning_sum": 13,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 43646,
+      "last_run_usage": {
+        "input": 14663,
+        "output": 23,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 713,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14443,
+          "output": 82,
+          "reasoning": 11,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14525,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14540,
+          "output": 43,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14583,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14663,
+          "output": 23,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14686,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 2,
+      "task_label": "t02",
+      "result_jsonl_line": 2,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 3.164198,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 4,
+      "tool_call_count": 3,
+      "tool_result_message_count": 3,
+      "first_input": 14493,
+      "last_input": 14899,
+      "first_to_last_input_growth": 406,
+      "adjacent_input_deltas": [
+        94,
+        130,
+        182
+      ],
+      "input_sum": 58696,
+      "output_sum": 329,
+      "reasoning_sum": 30,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 58696,
+      "last_run_usage": {
+        "input": 14899,
+        "output": 56,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 806,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14493,
+          "output": 65,
+          "reasoning": 27,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14558,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14587,
+          "output": 111,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14698,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14717,
+          "output": 97,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14814,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 4,
+          "session_event_line": 13,
+          "input": 14899,
+          "output": 56,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14955,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 3,
+      "task_label": "t03",
+      "result_jsonl_line": 3,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 3.723885,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 4,
+      "tool_call_count": 3,
+      "tool_result_message_count": 3,
+      "first_input": 14475,
+      "last_input": 14993,
+      "first_to_last_input_growth": 518,
+      "adjacent_input_deltas": [
+        187,
+        137,
+        194
+      ],
+      "input_sum": 58929,
+      "output_sum": 391,
+      "reasoning_sum": 57,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 58929,
+      "last_run_usage": {
+        "input": 14993,
+        "output": 71,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 836,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14475,
+          "output": 161,
+          "reasoning": 54,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14636,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "write"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14662,
+          "output": 44,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14706,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14799,
+          "output": 115,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14914,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 4,
+          "session_event_line": 13,
+          "input": 14993,
+          "output": 71,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 15064,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 4,
+      "task_label": "t04",
+      "result_jsonl_line": 4,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 2.082933,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 3,
+      "tool_call_count": 2,
+      "tool_result_message_count": 2,
+      "first_input": 14478,
+      "last_input": 14751,
+      "first_to_last_input_growth": 273,
+      "adjacent_input_deltas": [
+        109,
+        164
+      ],
+      "input_sum": 43816,
+      "output_sum": 191,
+      "reasoning_sum": 25,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 43816,
+      "last_run_usage": {
+        "input": 14751,
+        "output": 27,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 749,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14478,
+          "output": 85,
+          "reasoning": 23,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14563,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14587,
+          "output": 79,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14666,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14751,
+          "output": 27,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14778,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 5,
+      "task_label": "t05",
+      "result_jsonl_line": 5,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 2.868085,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 4,
+      "tool_call_count": 3,
+      "tool_result_message_count": 3,
+      "first_input": 14436,
+      "last_input": 14784,
+      "first_to_last_input_growth": 348,
+      "adjacent_input_deltas": [
+        94,
+        99,
+        155
+      ],
+      "input_sum": 58379,
+      "output_sum": 285,
+      "reasoning_sum": 4,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 58379,
+      "last_run_usage": {
+        "input": 14784,
+        "output": 67,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 807,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14436,
+          "output": 63,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14499,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14530,
+          "output": 81,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14611,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14629,
+          "output": 74,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14703,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 4,
+          "session_event_line": 13,
+          "input": 14784,
+          "output": 67,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14851,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 6,
+      "task_label": "t06",
+      "result_jsonl_line": 6,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 0.925497,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 2,
+      "tool_call_count": 1,
+      "tool_result_message_count": 1,
+      "first_input": 14402,
+      "last_input": 14522,
+      "first_to_last_input_growth": 120,
+      "adjacent_input_deltas": [
+        120
+      ],
+      "input_sum": 28924,
+      "output_sum": 40,
+      "reasoning_sum": 2,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 28924,
+      "last_run_usage": {
+        "input": 14522,
+        "output": 4,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 701,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14402,
+          "output": 36,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14438,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14522,
+          "output": 4,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14526,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 7,
+      "task_label": "t07",
+      "result_jsonl_line": 7,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 2.019027,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 3,
+      "tool_call_count": 2,
+      "tool_result_message_count": 2,
+      "first_input": 14437,
+      "last_input": 14704,
+      "first_to_last_input_growth": 267,
+      "adjacent_input_deltas": [
+        100,
+        167
+      ],
+      "input_sum": 43678,
+      "output_sum": 180,
+      "reasoning_sum": 3,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 43678,
+      "last_run_usage": {
+        "input": 14704,
+        "output": 43,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 724,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14437,
+          "output": 50,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14487,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14537,
+          "output": 87,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14624,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14704,
+          "output": 43,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14747,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 8,
+      "task_label": "t08",
+      "result_jsonl_line": 8,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 1.728574,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 3,
+      "tool_call_count": 2,
+      "tool_result_message_count": 2,
+      "first_input": 14437,
+      "last_input": 14768,
+      "first_to_last_input_growth": 331,
+      "adjacent_input_deltas": [
+        176,
+        155
+      ],
+      "input_sum": 43818,
+      "output_sum": 133,
+      "reasoning_sum": 22,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 43818,
+      "last_run_usage": {
+        "input": 14768,
+        "output": 32,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 730,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14437,
+          "output": 30,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14467,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14613,
+          "output": 71,
+          "reasoning": 20,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14684,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14768,
+          "output": 32,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14800,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 9,
+      "task_label": "t09",
+      "result_jsonl_line": 9,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": true,
+      "manual_business_result": "PASS",
+      "duration_s": 2.95822,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 5,
+      "tool_call_count": 5,
+      "tool_result_message_count": 5,
+      "first_input": 14436,
+      "last_input": 14876,
+      "first_to_last_input_growth": 440,
+      "adjacent_input_deltas": [
+        120,
+        96,
+        57,
+        167
+      ],
+      "input_sum": 73229,
+      "output_sum": 288,
+      "reasoning_sum": 19,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 73229,
+      "last_run_usage": {
+        "input": 14876,
+        "output": 23,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 792,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14436,
+          "output": 71,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14507,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "read",
+            "read"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 10,
+          "input": 14556,
+          "output": 68,
+          "reasoning": 15,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14624,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "write"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 12,
+          "input": 14652,
+          "output": 41,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14693,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 4,
+          "session_event_line": 14,
+          "input": 14709,
+          "output": 85,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14794,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 5,
+          "session_event_line": 16,
+          "input": 14876,
+          "output": 23,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14899,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    },
+    {
+      "task_index": 10,
+      "task_label": "t10",
+      "result_jsonl_line": 10,
+      "run_status": "succeeded",
+      "attempt_count": 1,
+      "driver_check_ok": false,
+      "manual_business_result": "PASS_AFTER_HUMAN_REVIEW",
+      "duration_s": 2.128863,
+      "model": "localmodels-byok/qwen4-35ba3b",
+      "provider": "pi",
+      "compaction_count": 0,
+      "session_count": 1,
+      "call_count": 3,
+      "tool_call_count": 2,
+      "tool_result_message_count": 2,
+      "first_input": 14454,
+      "last_input": 14745,
+      "first_to_last_input_growth": 291,
+      "adjacent_input_deltas": [
+        115,
+        176
+      ],
+      "input_sum": 43768,
+      "output_sum": 195,
+      "reasoning_sum": 18,
+      "cache_read_sum": 0,
+      "cache_write_sum": 0,
+      "prompt_tokens_if_pi_semantics_input_plus_cache": 43768,
+      "last_run_usage": {
+        "input": 14745,
+        "output": 28,
+        "reasoning": 1,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "system_section_chars": {
+        "preamble": 48713,
+        "skills": 7941,
+        "cwd": 99,
+        "tools_added_count": 7
+      },
+      "initial_user_text_chars": 738,
+      "agent_memory_marker_in_message_content": false,
+      "calls": [
+        {
+          "call_index": 1,
+          "session_event_line": 7,
+          "input": 14454,
+          "output": 72,
+          "reasoning": 16,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14526,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 2,
+          "session_event_line": 9,
+          "input": 14569,
+          "output": 95,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14664,
+          "cost_total_from_provider": false,
+          "stop_reason": "toolUse",
+          "tool_names": [
+            "bash"
+          ]
+        },
+        {
+          "call_index": 3,
+          "session_event_line": 11,
+          "input": 14745,
+          "output": 28,
+          "reasoning": 1,
+          "cache_read": 0,
+          "cache_write": 0,
+          "total_tokens": 14773,
+          "cost_total_from_provider": false,
+          "stop_reason": "stop",
+          "tool_names": []
+        }
+      ],
+      "raw_run_usage_reconciliation": {
+        "input_matches_pi_sum": true,
+        "output_matches_pi_sum": true,
+        "last_matches_final_assistant": true
+      },
+      "memory_markers_in_message_or_system_sections": {}
+    }
+  ],
+  "limitations": [
+    "Ten simple successful local-model tasks, one Agent and one endpoint; not a cloud cost benchmark.",
+    "Pi usage is provider-normalized and may report zero if cached_tokens is omitted; local SGLang process-global metrics cannot be attributed to these requests.",
+    "No pre-run SGLang metric snapshot or request IDs were retained, so per-task server cache hits and exact cloud-equivalent cached/uncached billing tokens remain NOT_MEASURED.",
+    "No compaction occurred; growth behavior of long contexts, truncation and compaction is not exercised by this sample.",
+    "t10 driver check false but manually PASS after review; included because its Run succeeded and context usage is valid.",
+    "Reasoning is retained as a separate observed field; do not add reasoning_sum to output_sum."
+  ]
+}
