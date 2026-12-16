@@ -63,3 +63,9 @@
 | 其余（F-3/4/6~11） | 本轮未触及定向面，状态不变 |
 
 **下轮候选深潜面**：web-access 浏览器链的信任/合规面（新执行面）、app-release/desktop-release 签名链路实测、contributors/外部贡献者 PR 的 revert 治理模式。
+
+### 第 2 轮（2026-12-16，同日复查）：锚 f314461d → f314461d（无上游增量）
+
+- 重写检测通过（f314461d 仍是 origin/main 祖先）；`f314461d..origin/main` = **0 commits**，无新 tag。同日不重复统计声明面/revert。
+- 经用户指定，本轮转入 **harness engineering 深潜**（记忆、tool/skill 路由、规划、工具调用与执行反馈），结论见 research/12_harness_assessment.md 与 E-079；08_findings 新增 F-14/U11。
+- 下轮若上游仍无增量，优先从 12 号文 §7 的"路由评测集/多步任务轨迹"方向继续，或回到第 1 轮登记的 web-access/发布签名面。

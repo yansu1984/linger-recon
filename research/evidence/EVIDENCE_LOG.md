@@ -898,3 +898,15 @@
 - Confidence: High（机制与目录事实）
 - Status: VERIFIED
 - Implication: F-5 方向不变但出现执行信任面收紧实例（chrome-extension）；F-12 保持（守卫未回归）；"配置引用不存在的 apps/mobile"登记为新面观察，mobile 本体归属成为下轮候选问题
+
+### E-079 Harness 工程评估：执行可靠性机制成熟（预算/恢复/幂等/回复闭合/golden），tool/skill 路由与规划决策质量无评测 @f314461d
+
+- Claim: 对记忆、tool 路由、skill 路由、规划、执行反馈五维做源码+测试评估。(a) 记忆：summary 不进 developer instructions，仅在新 native session/compaction 后首条输入追加隐藏消息，只读文件经 Context View 投影；共享 Coordinator 每 10 次成功 Meta Run 触发提取；预算 input≤400KB/memory≤200KB，按窗口 50% 与 3（受限窗口 1.5）bytes/token 自适应；超预算按 section 新旧保留、单记录 2000→0 字符分级裁剪；section 级 replace/add/delete 有严格校验且未触碰字节保留。(b) tool：核心是"teamhub 是 CLI 不是工具"，help 为静态目录、每次调用服务端重新鉴权；写操作 `--operation-id` 幂等，外部 app 未知结果禁止盲重发；Composio 发现每次新建 session、auto→tool_search 重试一次、畸形 200 不当空结果、逐个 GetTool(latest) 校验 toolkit/弃用/版本/schema，发现与执行分离。(c) skill：20 个唯一 skill/67 个 SKILL.md（含不可变历史版本），catalog+digest+只读投影；Task 所选 skill 进 brief 与 skill-reminder；Pi ≤32K 窗口用 1500B/375-token 紧凑索引（hint≤160 runes，置于静态前缀标记后保 KV 对齐）。(d) 规划：src/agent 内无 harness 级 plan/todo 状态机；长任务靠 Meta→AlterEgo 委派（最多 10 并行、brief 自包含、报告唤醒、steer/stop/resume）。(e) 反馈：RunLoop 唯一执行路径，启动最多 2 次尝试；session_not_found/context_too_long 清会话恢复，后者要求已有进展且每 Run≤3 次；Room reply guard 用 Stop hook（最多阻止一次）+TeamHub 持久化回复复查区分 reply_undelivered/reply_not_sent；feature hook 时序有 golden traces，默认测试不调活模型
+- Source-type: CODE+RUN+DOC
+- Evidence: research/12_harness_assessment.md（逐维 file:line）; agent-features/agent-memory/feature.ts:L40-L135、coordinator.ts:L55-L316、sections.ts:L48-L115@f314461d; prompt/meta-instructions.ts:L46-L200、context-instructions.ts:L88-L244、environment-knowledge.ts:L160-L176、instruction-tier.ts:L1-L26@f314461d; apps/teamhub/internal/composio/tool_search.go:L45-L159@f314461d; apps/computer/local-daemon/internal/provider/native/pi_skills.go:L16-L150@f314461d; docs/task-delegation.md:L1-L59; skills/AGENTS.md; run-loop.ts:L234-L239@f314461d; apps/node-services/src/agent/AGENTS.md（Run loop/Context View/Memory 段）
+- Test: 实跑 agent-memory sections 13 + coordinator 48 + prompt 2；context-instructions 101（含 it.each 展开）+ room-reply-guard 10 + run-loop-stop-hook 8，共 182 TS 用例全过；`go test ./internal/provider/native/ -run 'Skill|Prefix'` ok。未跑完整 agent 套件
+- Run: 2026-12-16，Node v22.22.2（低于仓库要求 ≥26.5，有 engine warning）；测试前按锁文件 `pnpm install --frozen-lockfile --prefer-offline` 同步切 main 后的 patchedDependencies
+- Counter-evidence: (a) 未接活模型、未跑真实任务，所有"路由/规划/记忆效果"均未测量，机制存在≠模型会正确使用；(b) 记忆检索仍是 F-6 关键词/tsvector+CJK bigram，无向量/rerank，提取有最多 10 Run 滞后；(c) run-loop.ts 3155 行，版本门禁/恢复分支高度复杂，本次未做分支覆盖统计；(d) 20 skill 规模下无路由器可能是合理设计，"无评测"不等于"路由差"；(e) Node 22 非受支持环境，完整 gate 结论可能不同；(f) CLI 业务操作的确切总数本轮未重新统计，"上百"仅沿用旧问题树口径
+- Confidence: High（机制与测试事实）/ Medium（"高于一般项目"的横向评价，未做同规模竞品 harness 对照）
+- Status: VERIFIED（机制）；PARTIAL（效果与横向水准）
+- Implication: 新增 F-14 与 U11。尽调对 harness 的提问应从"有没有重试/记忆/skill"转为"模型在真实任务上是否选对、做完、不重复写"；最高性价比下一步是请求级 skill/tool 路由评测集与固定多步任务轨迹评分，而非继续读代码或无目标重构 run-loop

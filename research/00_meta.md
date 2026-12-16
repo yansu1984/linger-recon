@@ -12,8 +12,9 @@ commit: 045725d4199947d61261d3175979dc0edd869087
 
 - Lane 决策（用户选定）：转入上游订阅式追踪，协议与轮次记录见 research/11_upstream_tracking.md。
 - 追踪锚：`origin/main@f314461d`（2026-12-16）；上一锚 5d3a4d33 仍是其祖先（E-075，E-046 后首次非重写前进）。
-- 本地工作树仍停在 6a5bb7c4（upstream-1207），追踪一律以 origin/main ref 为准，未切工作树；另有未跟踪文件 docker-compose.override.yml（本地开发残留，不入证据）。
+- 首轮时本地工作树停在 6a5bb7c4（upstream-1207），追踪一律以 origin/main ref 为准；另有未跟踪文件 docker-compose.override.yml（本地开发残留，不入证据）。
 - 首轮证据：E-075~E-078；F-13 部分升级（正式 tag + SHA256SUMS + 签名 workflows + ed25519 kit manifest 契约），F-2/F-12 保持。
+- 2026-12-16 续：`origin/main` 仍为 f314461d（0 新提交、无新 tag），转入用户指定的 harness 工程深潜；产出 research/12_harness_assessment.md、E-079、F-14/U11。linger 本地 main 已对齐 origin/main，当前检出 main；旧线 17 提交备份于 `backup/main-045725d4`，`pull.ff only`。
 
 ## 体量与语言分布（SOURCE=RUN, `git ls-files | wc -l` + `wc -l`）
 
