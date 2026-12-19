@@ -47,6 +47,19 @@ REQUIRED_DRAFT_FIELDS = (
     "Status:",
     "Implication:",
 )
+DRAFT_FIELD_NAMES = tuple(field.rstrip(":") for field in REQUIRED_DRAFT_FIELDS)
+ALLOWED_DRAFT_STATUSES = {
+    "VERIFIED",
+    "PARTIAL",
+    "UNVERIFIED",
+    "NOT_RUN",
+    "REFUTED",
+}
+SECRET_PATTERNS = (
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
+    re.compile(r"(?i)\b(?:cookie|authorization|bearer)\s*[:=]\s*[A-Za-z0-9._\-/+=]{24,}"),
+    re.compile(r"(?i)\bLINGER_SECRET_SEED\s*=\s*(?!<|__)[^\s'\"]{8,}"),
+)
 
 
 def now_iso() -> str:
@@ -85,6 +98,43 @@ def lock_file(path: Path) -> Iterator[None]:
             fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
+def tsv_cell(value: Any) -> str:
+    text = " ".join(str(value).replace("\t", " ").splitlines()).strip()
+    if text[:1] in {"=", "+", "-", "@"}:
+        text = "'" + text
+    return text
+
+
+def lint_draft(draft: str) -> list[str]:
+    errors = []
+    for field in DRAFT_FIELD_NAMES:
+        if not re.search(rf"(?m)^- {re.escape(field)}:\s*\S+", draft):
+            errors.append(f"missing canonical non-empty '- {field}:' field")
+        if re.search(rf"(?m)^\s*(?:[-*]\s*)?\*\*{re.escape(field)}:\*\*", draft):
+            errors.append(f"field {field} must use plain '- {field}:' syntax, not bold")
+    status = re.search(r"(?m)^- Status:\s*([A-Za-z_/-]+)", draft)
+    if status and status.group(1).upper() not in ALLOWED_DRAFT_STATUSES:
+        allowed = ", ".join(sorted(ALLOWED_DRAFT_STATUSES))
+        errors.append(f"Status must start with one of: {allowed}")
+    for pattern in SECRET_PATTERNS:
+        if pattern.search(draft):
+            errors.append("draft appears to contain a private key, token, cookie, or secret")
+    return errors
+
+
+def append_decision(path: Path, phase: str, decision: str, why: str, evidence: str, result: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    row = "\t".join(
+        tsv_cell(value)
+        for value in (now_iso(), phase, decision, why, evidence, result)
+    ) + "\n"
+    with lock_file(path.with_suffix(".lock")):
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(row)
+            handle.flush()
+            os.fsync(handle.fileno())
+
+
 class Orca:
     def __init__(self, state: Path, log: Path):
         self.state = state.resolve()
@@ -97,6 +147,7 @@ class Orca:
         self.merged = self.state / "merged"
         self.archive = self.state / "archive"
         self.events = self.state / "events.jsonl"
+        self.decisions = self.state / "decisions.tsv"
         self.fifo = self.state / "events.fifo"
 
     def require_run(self) -> dict[str, Any]:
@@ -118,6 +169,11 @@ class Orca:
         ):
             directory.mkdir(parents=True, exist_ok=True)
         self.events.touch(exist_ok=True)
+        if not self.decisions.exists():
+            atomic_write(
+                self.decisions,
+                "at\tphase\tdecision\twhy\tevidence\tresult\n",
+            )
         ignore = self.state / ".gitignore"
         if not ignore.exists():
             atomic_write(ignore, "# Local task prompts and raw drafts may contain absolute paths.\n*\n")
@@ -329,6 +385,9 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
     scope = spec.get("scope", [])
     if isinstance(scope, str):
         scope = [item.strip() for item in scope.split(",") if item.strip()]
+    rubric = spec.get("rubric", [])
+    if isinstance(rubric, str):
+        rubric = [item.strip() for item in rubric.splitlines() if item.strip()]
     return {
         "title": title,
         "question": question,
@@ -337,6 +396,11 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
         "depends_on": depends,
         "priority": int(spec.get("priority", 0)),
         "max_minutes": int(spec.get("max_minutes", 20)),
+        "group": str(spec.get("group", "")).strip(),
+        "shape": str(spec.get("shape", "slice")).strip() or "slice",
+        "arm": str(spec.get("arm", "")).strip(),
+        "rubric": rubric,
+        "artifact": str(spec.get("artifact", "")).strip(),
         "created_at": now_iso(),
         "feedback": [],
     }
@@ -356,6 +420,8 @@ def cmd_init(orca: Orca, args: argparse.Namespace) -> int:
         "started_epoch": time.time(),
         "max_tasks": args.max_tasks,
         "max_minutes": args.max_minutes,
+        "exit_criteria": args.exit_criteria.strip(),
+        "min_evidence": args.min_evidence,
         "next_task": 1,
     }
     orca.save_run(run)
@@ -515,6 +581,9 @@ def cmd_complete(orca: Orca, args: argparse.Namespace) -> int:
             missing = [field for field in REQUIRED_DRAFT_FIELDS if field not in draft]
             if missing:
                 raise SystemExit("draft missing fields: " + ", ".join(missing))
+            lint_errors = lint_draft(draft)
+            if lint_errors:
+                raise SystemExit("draft lint failed:\n- " + "\n- ".join(lint_errors))
         elif not args.reason:
             raise SystemExit(f"{status} requires --reason")
         followups = []
@@ -727,20 +796,24 @@ def cmd_reap(orca: Orca, args: argparse.Namespace) -> int:
     return 0
 
 
+def task_state(orca: Orca, task: dict[str, Any]) -> str:
+    task_id = task["id"]
+    result = orca.result(task_id)
+    claim = orca.claim(task_id)
+    if result:
+        return result["status"] + (":merged" if result.get("merged_at") else ":unmerged")
+    if claim:
+        return f"claimed:{claim['worker']}:a{claim['attempt']}"
+    if not orca.dependencies_met(task):
+        return "waiting-deps"
+    return "pending"
+
+
 def cmd_list(orca: Orca, args: argparse.Namespace) -> int:
     rows = []
     for task in orca.all_tasks():
         task_id = task["id"]
-        result = orca.result(task_id)
-        claim = orca.claim(task_id)
-        if result:
-            state = result["status"] + (":merged" if result.get("merged_at") else ":unmerged")
-        elif claim:
-            state = f"claimed:{claim['worker']}:a{claim['attempt']}"
-        elif not orca.dependencies_met(task):
-            state = "waiting-deps"
-        else:
-            state = "pending"
+        state = task_state(orca, task)
         row = {
             "id": task_id,
             "state": state,
@@ -795,6 +868,147 @@ def cmd_followups(orca: Orca, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_decide(orca: Orca, args: argparse.Namespace) -> int:
+    append_decision(
+        orca.decisions,
+        args.phase,
+        args.decision,
+        args.why,
+        args.evidence,
+        args.result,
+    )
+    print(orca.decisions)
+    return 0
+
+
+def cmd_groups(orca: Orca, args: argparse.Namespace) -> int:
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for task in orca.all_tasks():
+        group = task.get("group") or "_ungrouped"
+        result = orca.result(task["id"]) or {}
+        groups.setdefault(group, []).append(
+            {
+                "id": task["id"],
+                "state": task_state(orca, task),
+                "shape": task.get("shape", "slice"),
+                "arm": task.get("arm", ""),
+                "title": task["title"],
+                "evidence_id": result.get("evidence_id"),
+                "summary": result.get("summary", ""),
+            }
+        )
+    if args.json:
+        print(json.dumps(groups, ensure_ascii=False, indent=2))
+    else:
+        for group, rows in sorted(groups.items()):
+            print(f"[{group}] {len(rows)} task(s)")
+            for row in rows:
+                evidence = f" -> {row['evidence_id']}" if row["evidence_id"] else ""
+                arm = f"{row['arm']} " if row["arm"] else ""
+                print(f"  {row['id']} {arm}{row['state']}{evidence}  {row['title']}")
+    return 0
+
+
+def cmd_panel(orca: Orca, args: argparse.Namespace) -> int:
+    base: dict[str, Any] = {}
+    if args.file:
+        value = json.loads(Path(args.file).read_text(encoding="utf-8"))
+        base = value if isinstance(value, dict) else {}
+    title = args.title or base.get("title")
+    question = args.question or base.get("question")
+    if not title or not question:
+        raise SystemExit("panel requires --title/--question or --file with those fields")
+    group = re.sub(r"[^a-z0-9_-]+", "-", args.group.lower()).strip("-_")
+    if not group:
+        raise SystemExit("--group must contain letters or numbers")
+    rubric = list(args.rubric or [])
+    if args.rubric_file:
+        rubric.extend(
+            line.strip()
+            for line in Path(args.rubric_file).read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        )
+    prefix = args.arm_prefix or ("reviewer" if args.mode == "review" else "candidate")
+    specs = []
+    for index in range(1, args.arms + 1):
+        arm = f"{prefix}-{index}"
+        panel_rules = ""
+        if args.mode == "arena":
+            panel_rules = (
+                "\n\nPANEL MODE — independent arena arm. Do not look for or cite other "
+                "candidates. Produce the strongest independently verifiable answer, record "
+                "alternatives you rejected, and score yourself against the rubric. The "
+                "coordinator will compare arms after all complete."
+            )
+        else:
+            panel_rules = (
+                "\n\nPANEL MODE — independent adversarial reviewer. Assume the draft or claim "
+                "may be wrong. Seek counter-evidence, broken citations, measurement-unit errors, "
+                "selection bias, and unsupported extrapolation. Only report a defect with "
+                "reproducible evidence; do not manufacture disagreement."
+            )
+        spec = dict(base)
+        spec.update(
+            {
+                "title": f"[{group}:{arm}] {title}",
+                "question": str(question) + panel_rules,
+                "role": args.role or base.get("role") or ("skeptic" if args.mode == "review" else "benchmarker"),
+                "group": group,
+                "shape": args.mode,
+                "arm": arm,
+                "rubric": rubric or base.get("rubric", []),
+                "priority": args.priority,
+                "max_minutes": args.max_minutes,
+            }
+        )
+        specs.append(spec)
+    ids = add_tasks(orca, specs)
+    print(json.dumps({"group": group, "mode": args.mode, "tasks": ids}, ensure_ascii=False))
+    return 0
+
+
+def cmd_gate(orca: Orca, args: argparse.Namespace) -> int:
+    run = orca.require_run()
+    counts = orca.counts()
+    blockers = []
+    if counts["pending"] or counts["claimed"]:
+        blockers.append(f"queue not drained: {counts['pending']} pending, {counts['claimed']} claimed")
+    if counts["done_unmerged"] and not args.allow_unmerged:
+        blockers.append(f"{counts['done_unmerged']} done task(s) not merged")
+    if counts["failed"] and not args.allow_failed:
+        blockers.append(f"{counts['failed']} failed task(s); reopen or pass --allow-failed")
+    if counts["blocked"] and not args.allow_blocked:
+        blockers.append(f"{counts['blocked']} blocked task(s); resolve or pass --allow-blocked")
+    min_evidence = args.min_evidence if args.min_evidence is not None else int(run.get("min_evidence", 0))
+    if counts["merged"] < min_evidence:
+        blockers.append(f"merged evidence {counts['merged']} < required {min_evidence}")
+    validation = None
+    if args.verify:
+        validator = Path(__file__).with_name("verify_evidence.py")
+        command = [sys.executable, str(validator), "--log", str(orca.log)]
+        if args.require_commit:
+            command.append("--require-commit")
+        completed = __import__("subprocess").run(command, cwd=str(Path.cwd()), text=True, capture_output=True)
+        validation = {
+            "returncode": completed.returncode,
+            "stdout": completed.stdout[-4000:],
+            "stderr": completed.stderr[-1000:],
+        }
+        if completed.returncode != 0:
+            blockers.append("evidence verifier reported problems")
+    payload = {
+        "ok": not blockers,
+        "exit_criteria": run.get("exit_criteria", ""),
+        "counts": counts,
+        "required_evidence": min_evidence,
+        "blockers": blockers,
+        "validation": validation,
+        "decision_log": str(orca.decisions),
+    }
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0 if not blockers else 2
+
+
 def cmd_stop_resume(orca: Orca, args: argparse.Namespace) -> int:
     run = orca.require_run()
     if args.command == "resume":
@@ -826,6 +1040,8 @@ def cmd_worker_prompt(orca: Orca, args: argparse.Namespace) -> int:
 问题：{task['question']}
 建议范围：{', '.join(task.get('scope', [])) or '按证据需要自行缩小'}
 角色：{task.get('role')}
+分组/形态：{task.get('group') or 'none'} / {task.get('shape', 'slice')}{(' / arm=' + task.get('arm')) if task.get('arm') else ''}
+评分口径：{'; '.join(task.get('rubric', [])) or '证据可复核、主动反例、口径明确、结论不超样本'}
 claim token：{claim['token']}
 草稿路径：{claim['draft_path']}
 """
@@ -838,9 +1054,9 @@ claim token：{claim['token']}
 纪律：
 1. 只回答这一个问题；不整仓通读。时间盒 {task.get('max_minutes', 20)} 分钟，超时就收敛为 PARTIAL/NOT_RUN。
 2. 不修改 EVIDENCE_LOG、findings、questions、report 或其他任务草稿；只写上述 draft_path 和 /tmp 原始结果。
-3. 草稿标题为 `### E-DRAFT <判断> @commit7`，包含 Claim/Source-type/Evidence/Test/Run/Counter-evidence/Confidence/Status/Implication 全部字段。
-4. 主动找反例。引用必须来自实际读取，行号对应固定 commit；未运行写 NOT_RUN 和原因。
-5. 草稿按公开标准脱敏：不得包含 token/cookie/密码/私人代理/内部 ID。
+3. 草稿标题为 `### E-DRAFT <判断> @commit7`；正文必须使用纯文本字段 `- Claim:`、`- Source-type:`、`- Evidence:`、`- Test:`、`- Run:`、`- Counter-evidence:`、`- Confidence:`、`- Status:`、`- Implication:`，不要加粗字段名。Status 以 VERIFIED/PARTIAL/UNVERIFIED/NOT_RUN/REFUTED 之一开头。
+4. 主动找反例。引用必须来自实际读取，行号对应固定 commit；未运行写 NOT_RUN 和原因。任何数字先自审分母、单位、累计/末轮口径、重复次数、环境和归因；不能归因的缓存/费用必须写 NOT_MEASURED。
+5. 草稿按公开标准脱敏：不得包含 token/cookie/密码/私人代理/内部 ID/私钥；complete 会做高置信 secret lint。
 6. 完成后执行：
    python3 scripts/orca.py --state {orca.state} complete {task['id']} --token {claim['token']} --summary "<结论>"
    无法完成时改用 --status blocked --reason "<具体阻塞>"。有后续问题时加 --followups <json-file>。
@@ -860,6 +1076,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--goal", required=True)
     p.add_argument("--max-tasks", type=int, default=60)
     p.add_argument("--max-minutes", type=int, default=180)
+    p.add_argument(
+        "--exit-criteria",
+        default="",
+        help="Human-checkable done predicate; gate also checks queue/merge state",
+    )
+    p.add_argument("--min-evidence", type=int, default=0)
     p.set_defaults(func=cmd_init)
 
     for name in ("add",):
@@ -932,6 +1154,42 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("worker-prompt")
     p.add_argument("task")
     p.set_defaults(func=cmd_worker_prompt)
+
+    p = sub.add_parser("decide", help="append a coordinator decision to decisions.tsv")
+    p.add_argument("--phase", required=True)
+    p.add_argument("--decision", required=True)
+    p.add_argument("--why", required=True)
+    p.add_argument("--evidence", default="")
+    p.add_argument("--result", default="")
+    p.set_defaults(func=cmd_decide)
+
+    p = sub.add_parser("groups")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_groups)
+
+    p = sub.add_parser("panel", help="create independent arena/review arms under one group")
+    p.add_argument("--group", required=True)
+    p.add_argument("--file", help="base task JSON; CLI title/question override it")
+    p.add_argument("--title")
+    p.add_argument("--question")
+    p.add_argument("--mode", choices=("arena", "review"), default="arena")
+    p.add_argument("--arms", type=int, default=3)
+    p.add_argument("--arm-prefix")
+    p.add_argument("--rubric", nargs="*", default=[])
+    p.add_argument("--rubric-file")
+    p.add_argument("--role")
+    p.add_argument("--priority", type=int, default=10)
+    p.add_argument("--max-minutes", type=int, default=20)
+    p.set_defaults(func=cmd_panel)
+
+    p = sub.add_parser("gate", help="check the explicit done predicate and merge state")
+    p.add_argument("--min-evidence", type=int)
+    p.add_argument("--allow-unmerged", action="store_true")
+    p.add_argument("--allow-failed", action="store_true")
+    p.add_argument("--allow-blocked", action="store_true")
+    p.add_argument("--verify", action="store_true")
+    p.add_argument("--require-commit", action="store_true")
+    p.set_defaults(func=cmd_gate)
 
     for name in ("stop", "resume"):
         p = sub.add_parser(name)

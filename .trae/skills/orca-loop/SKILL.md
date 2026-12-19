@@ -21,10 +21,15 @@ plan → enqueue → claim → worker draft → completion event
 3. 初始化并入队：
 
 ```bash
-python3 scripts/orca.py init --goal "<本轮可交付目标>" --max-tasks 40 --max-minutes 120
+python3 scripts/orca.py init --goal "<本轮可交付目标>" \
+  --exit-criteria "<可检查的完成谓词，例如：问题树 U11 的 3 个未知项均有证据或 NOT_RUN>" \
+  --min-evidence 3 --max-tasks 40 --max-minutes 120
 python3 scripts/orca.py add-batch /tmp/orca-first-batch.json
 python3 scripts/orca.py list
 ```
+
+`--exit-criteria` 是给协调者和用户看的显式 Done Definition；`gate` 会额外检查队列、
+合并、失败/阻塞和证据数，但不能代替研究判断。
 
 批量文件格式（也可逐条 `add`）：
 
@@ -90,8 +95,17 @@ python3 scripts/orca.py list
 1. **验收**：merge 会检查必填字段、标题和 `path:Lstart-Lend@commit` 行号。验证失败时日志不变；阅读错误后 `reopen <task> --reason "<具体修正>"`，让 worker 下一 attempt 修复。需要人工阅读草稿时只看被引用段落，不通读所有原始轨迹。
 2. **去重与综合**：若新证据与已有条目重复，不新增结论；可在 findings 中合并引用。冲突证据保留双方，不删除 REFUTED 条目。
 3. **补位**：有空槽且存在 ready 任务时立即启动新 worker；优先高 priority、解除依赖和能证伪当前主判断的任务。
-4. **再规划**：每完成一小批（约 3–5 个任务）更新一次 `00_questions.md` / findings 的状态，并决定是否从结果生成 followup。不要为了凑满预算制造低价值任务。
-5. **等待**：没有可启动任务时，可在非 Agent 宿主中使用事件阻塞等待：
+4. **留痕关键决策**：采用/降级/驳回一个候选解释、接受阻塞、启动 panel、决定不做某分支时，写 `research/orca/decisions.tsv`：
+
+```bash
+python3 scripts/orca.py decide --phase synthesis \
+  --decision "<选择>" --why "<证据/成本/风险理由>" \
+  --evidence "E-0xx, task-id" --result "<后续动作>"
+```
+
+   这是 pstack `show-me-your-work` 的研究版：用户不需要旁观每个工具调用，但收尾时能审计关键判断为何改变。
+5. **再规划**：每完成一小批（约 3–5 个任务）更新一次 `00_questions.md` / findings 的状态，并决定是否从结果生成 followup。不要为了凑满预算制造低价值任务。
+6. **等待**：没有可启动任务时，可在非 Agent 宿主中使用事件阻塞等待：
 
 ```bash
 python3 scripts/orca.py status                # 取 cursor
@@ -100,7 +114,14 @@ python3 scripts/orca.py wait --after <cursor> --timeout 300
 
    FIFO 有写入者时由事件唤醒，超时仅作为兜底；不要写高频轮询脚本。
 
-6. **崩溃恢复**：协调者或 worker 中断后，原状态仍在。重新进入本技能，执行 `status`、`reap`、`merge`，继续未完成任务。已合并条目有 `orca:task` marker 和 receipt，重复 merge 不会重复编号。已合并证据只能通过新的修正条目纠正。
+7. **崩溃恢复**：协调者或 worker 中断后，原状态仍在。重新进入本技能，执行 `status`、`reap`、`merge`，继续未完成任务。已合并条目有 `orca:task` marker 和 receipt，重复 merge 不会重复编号。已合并证据只能通过新的修正条目纠正。
+
+## 3.5 Panel、数字审计与重复错误机械化
+
+- 对高影响解释使用 **Arena**：同一问题 2–3 个互不可见 arm，命令和裁决规则见 [workflows/panel.md](../../workflows/panel.md)；不要把多数票当证据。
+- 对已合并的高风险结论使用 **Interrogate review**：独立 reviewer 只找可复现的断链、偏差、单位/口径错误和过度外推。
+- 任何测量/基准/token/比例数字，收尾前对照 [templates/measurement_checklist.md](../../templates/measurement_checklist.md)；不能归因写 `NOT_MEASURED`。
+- 同类错误第二次出现时，必须把修正机械化：草稿 lint、校验器、模板、自测或 `gate`，而不是只写进复盘的“下次注意”。复盘表见 [templates/retro.md](../../templates/retro.md)。
 
 ## 4. 自主决策边界
 
@@ -127,7 +148,7 @@ python3 scripts/orca.py wait --after <cursor> --timeout 300
 
 收尾由协调者完成：
 
-1. `orca merge --require-commit`、`python3 scripts/verify_evidence.py --require-commit`。
-2. 更新 findings/questions/report；区分 VERIFIED、PARTIAL、UNVERIFIED、NOT_RUN，写清样本与反例。
-3. 输出简短总结：目标、合并的 E 编号与判断、失败/阻塞、主动做出的假设、剩余最高价值问题、预算消耗。
-4. 只有用户明确要求时才 commit/push；公开仓库还要检查原始草稿、日志和报告中的凭据与隐私。
+1. `python3 scripts/orca.py merge --require-commit`，再运行 `python3 scripts/orca.py gate --verify --require-commit`；历史条目导致全量 verifier 非零时，至少对本轮新增 E 条目切片校验并在报告中说明历史问题。
+2. 更新 findings/questions/report；区分 VERIFIED、PARTIAL、UNVERIFIED、NOT_RUN，写清样本、反例、决策日志和测量口径。
+3. 输出简短总结：目标与出口条件、合并的 E 编号与判断、关键决策、失败/阻塞、主动做出的假设、剩余最高价值问题、预算消耗。
+4. 只有用户明确要求时才 commit/push；公开仓库还要检查原始草稿、决策日志、日志和报告中的凭据与隐私。`research/orca/` 默认不提交，只有脱敏后的证据资产进入 `research/evidence/`。

@@ -8,10 +8,10 @@
 - `.trae/skills/*/SKILL.md` 10 个 Skill（`recon-router` 路由入口，`orca-loop` 自主并行研究循环）
 - `.trae/agents/*.md` Subagent 角色提示词（Trae 自定义智能体可粘贴；Cline 可作 subagent 任务）
 - `.clinerules/recon.md` Cline 版规则
-- `workflows/` Day1 / Day2-3 / Day4+ / Orca 四个工作流（可直接粘贴为 prompt）
+- `workflows/` Day1 / Day2-3 / Day4+ / Orca / Panel 五个工作流（可直接粘贴为 prompt）
 - `workflows/playbooks/` 5 个任务型 playbook（安全、可靠性、性能、契约、采用）
 - `scripts/` 自动化脚本（hotspot、依赖图、入口扫描、证据校验）
-- `templates/` evidence log、trace card、假设、report、retro 复盘模板
+- `templates/` evidence log、trace card、假设、report、retro、measurement audit 模板
 - `mcp/mcp.json.example` Codebase Memory MCP 配置示例
 - `research/` 研究产物目录骨架
 
@@ -67,10 +67,21 @@ python3 scripts/orca.py merge --require-commit
 ```
 
 实际执行协议见 `.trae/skills/orca-loop/SKILL.md` 和 `workflows/orca.md`。状态默认在
-`research/orca/`，其中任务提示和原始草稿可能含本机路径，已由本地 `.gitignore` 排除；
-只有脱敏后的证据条目进入 `EVIDENCE_LOG.md`。脚本使用 Python 标准库和 Unix 文件锁，
+`research/orca/`，其中任务提示、决策日志和原始草稿可能含本机路径，已由本地 `.gitignore`
+排除；只有脱敏后的证据条目进入 `EVIDENCE_LOG.md`。脚本使用 Python 标准库和 Unix 文件锁，
 不调用模型、不启动 Agent；宿主的 subagent/后台通知能力负责实际执行。没有并行能力时
 可单 worker 顺序跑同一队列。
+
+Orca 还提供：
+
+- `init --exit-criteria ... --min-evidence N` 与 `orca gate --verify`：显式完成谓词和收尾门禁；
+- `decide`：把关键综合/驳回/降级决策写入 `decisions.tsv`，便于事后审计；
+- `panel --mode arena|review`：为同一问题创建互不可见的竞赛 arm 或对抗审查 arm；
+- 草稿 lint：强制标准证据字段、合法 Status、高置信 secret 检查；
+- `templates/measurement_checklist.md`：审计 token、缓存、比例、重复实验和归因口径。
+
+Panel 的研究版 Arena/Swarm/Interrogate 流程见 `workflows/panel.md`。该设计参考
+Lauren Tan/pstack 的并行与验证范式，但不复制其代码交付/PR 自动化本体。
 
 ## 版本与许可
 
